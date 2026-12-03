@@ -1,5 +1,5 @@
-/* The theory section: the gallery's look (same tokens as ../gallery.css) for pages of text, a chart and tables.
-   Dark by default, light when the system asks for it, as on the gallery. */
+/* The theory section: the site's look (the same tokens as every section) for pages of text, a chart and tables.
+   Dark by default, light when the system asks for it, as across the site. */
 :root {
   --bg: #0e1416;
   --surface: #162024;

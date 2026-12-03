@@ -27,7 +27,7 @@ file, which a page opened straight from disk can't do):
 python -m http.server 8138
 ```
 
-then open http://localhost:8138/. The header's logo and links point at the site's root (`/`), so they only show and
+then open http://localhost:8138/. The header's logo and its Anarchaeology link point at the site's root (`/`), so they only show and
 work when the whole site is served together; the icon comes from the live site.
 
 ## The data files

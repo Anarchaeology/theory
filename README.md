@@ -1,8 +1,7 @@
 # Anarchaeology: Theory
 
-How Anarchy Online's combat numbers work, measured in game. Meant to be served at
-https://anarchaeology.github.io/theory/, alongside the [Anarchaeology](https://anarchaeology.github.io/) gallery and
-its [forum archive](https://anarchaeology.github.io/forums/).
+How Anarchy Online's combat numbers work, measured in game. Served at https://anarchaeology.github.io/theory/, one
+section of [Anarchaeology](https://anarchaeology.github.io/).
 
 Plain static files, no build step.
 
@@ -18,7 +17,7 @@ Plain static files, no build step.
 | `data/crit.json` | the one data file behind that page |
 | `nano-chance.html`, `nano-chance.js` | "Nano land chance": every result against nano skill over nano resist, on the measured formula's curve for each of the target's slider settings, and a calculator |
 | `data/nano-chance.json` | the one data file behind that page |
-| `theory.css` | the look, shared by every page here (the gallery's colors and typefaces) |
+| `theory.css` | the look, shared by every page here (the site's colors and typefaces) |
 | `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs` | write the four data files from a theorycrafter checkout |
 
 To look at the pages on your own PC, serve this folder with any static web server (the chart page loads its data
@@ -28,7 +27,8 @@ file, which a page opened straight from disk can't do):
 python -m http.server 8138
 ```
 
-then open http://localhost:8138/. The logo and icon come from the live gallery.
+then open http://localhost:8138/. The header's logo and links point at the site's root (`/`), so they only show and
+work when the whole site is served together; the icon comes from the live site.
 
 ## The data files
 

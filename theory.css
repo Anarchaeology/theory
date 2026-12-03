@@ -1,5 +1,5 @@
-/* The theory section: the gallery's look (same tokens as ../gallery.css) for pages of text, a chart and tables.
-   Dark by default, light when the system asks for it, as on the gallery. */
+/* The theory section: the site's look (the same tokens as every section) for pages of text, a chart and tables.
+   Dark by default, light when the system asks for it, as across the site. */
 :root {
   --bg: #0e1416;
   --surface: #162024;
@@ -69,15 +69,24 @@ p { margin: 0; }
 /* Header: where you are in the site, then the page's title. */
 .top { padding-block: 1.6rem 1.4rem; }
 .top .wrap { display: grid; gap: 0.7rem; }
-.crumbs { display: flex; align-items: center; gap: 0.5rem; font: 500 0.8rem var(--mono); letter-spacing: 0.04em; color: var(--muted); }
-.crumbs a { color: var(--muted); text-decoration: none; }
-.crumbs a:hover { color: var(--notum); }
-.crumbs .home { display: inline-flex; align-items: center; gap: 0.5rem; }
-.crumbs img { width: 28px; height: 28px; }
 h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.08; }
 /* Wide enough for the chart page's one sentence to sit on one line; where the screen is too narrow for that, it
    breaks into lines of about the same length, so a lone last word never drops onto a line of its own. */
 .lede { color: var(--muted); font-size: 1.05rem; max-width: 84ch; text-wrap: balance; }
+/* the masthead, the same in every section: the logo two lines tall, beside the trail and this page's name, then
+   its one sentence. On narrow screens the trail ("Anarchaeology /") goes small on its own line above the name. */
+.top .masthead { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; row-gap: 0.15rem; align-items: center; }
+.masthead .mark { grid-row: 1 / 3; display: block; line-height: 0; }
+.masthead .mark img { width: 64px; height: 64px; }
+.masthead h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; align-self: end; }
+.masthead .trail a { color: var(--muted); text-decoration: none; }
+.masthead .trail a:hover { color: var(--notum); }
+.masthead .trail .sep { color: var(--muted); font-weight: 500; }
+.masthead h1 .page { display: inline-block; }   /* a long page name moves to the next line whole, not mid-phrase */
+.masthead .lede { grid-column: 2; align-self: start; }
+@media (max-width: 640px) { .masthead .mark img { width: 52px; height: 52px; } }
+@media (max-width: 440px) { .masthead .trail { display: block; font: 500 0.8rem var(--mono); letter-spacing: 0.04em; margin-bottom: 0.1rem; }
+  .masthead .trail > .sep:last-child { display: none; } }
 
 main { display: grid; gap: 2.2rem; padding-bottom: 2rem; }
 section { display: grid; gap: 0.8rem; min-width: 0; }

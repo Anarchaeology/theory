@@ -17,6 +17,7 @@ Plain static files, no build step.
 | `data/crit.json` | the one data file behind that page |
 | `nano-chance.html`, `nano-chance.js` | "Nano land chance": every result against nano skill over nano resist, on the measured formula's curve for each of the target's slider settings, and a calculator |
 | `data/nano-chance.json` | the one data file behind that page |
+| `llms.txt` | for AI agents: the pages and the data files, and that the results are in the data files rather than the pages' text (served at `/theory/llms.txt`); the front page's head links it |
 | `theory.css` | the look, shared by every page here (the site's colors and typefaces) |
 | `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs` | write the four data files from a theorycrafter checkout |
 

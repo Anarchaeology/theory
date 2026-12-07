@@ -1,5 +1,5 @@
 // The section's front page: its footer gives the latest "updated" date among the pages listed. Each row of the list
-// names its page's data file in data-file, so a new page only needs its row.
+// names its page's data file in data-file, so a new page only needs its row here, and its lines in llms.txt.
 (() => {
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const files = [...document.querySelectorAll('.pages a[data-file]')].map(a => a.dataset.file);

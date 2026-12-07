@@ -7,7 +7,7 @@ Plain static files, no build step.
 
 | File | What it is |
 |---|---|
-| `index.html`, `index.js` | the section's front page: one row per page, and in its footer the latest "updated" date among their data files |
+| `index.html`, `index.js` | the section's front page: one row per page, and in its footer the latest "updated" date among their data files. A new page needs its row here and its lines in `llms.txt` |
 | `ar-multiplier.html`, `ar-multiplier.js` | "Attack rating and damage": every measured profession's damage multiplier against AR on one chart, with the old number's straight line for each |
 | `data/ar-multiplier.json` | the one data file behind that page |
 | `img/prof/<id>.png` | the game's profession icons, all 14, by the data file's `id`: each measured curve ends in its own |
@@ -17,6 +17,7 @@ Plain static files, no build step.
 | `data/crit.json` | the one data file behind that page |
 | `nano-chance.html`, `nano-chance.js` | "Nano land chance": every result against nano skill over nano resist, on the measured formula's curve for each of the target's slider settings, and a calculator |
 | `data/nano-chance.json` | the one data file behind that page |
+| `llms.txt` | for AI agents: the pages and the data files, and that the results are in the data files rather than the pages' text (served at `/theory/llms.txt`); every page's head links it |
 | `theory.css` | the look, shared by every page here (the site's colors and typefaces) |
 | `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs` | write the four data files from a theorycrafter checkout |
 

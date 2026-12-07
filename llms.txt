@@ -1,0 +1,27 @@
+# Anarchaeology Theory
+
+> How Anarchy Online's combat numbers work, measured in game: hit chance, nano land chance, the damage multiplier from
+> attack rating for each profession, and crit chance.
+
+Each page states its formulas in plain text under "About these numbers" and links the one data file behind it. The
+charts, tables and calculators are built by each page's script, so a reader that doesn't run scripts sees the formulas
+but not the results: read those from the data files below, one small JSON file per page, results only. Every slider
+runs from -100 at full defensive to 100 at full aggressive.
+
+## Pages
+
+- [Hit chance](https://anarchaeology.github.io/theory/hit-chance.html): how often an attack lands, by attack rating against defense and the defender's slider, with the measured formula next to a linear formula in common use
+- [Nano land chance](https://anarchaeology.github.io/theory/nano-chance.html): how often a nano lands, by nano skill against nano resist and the target's slider, with the measured formula
+- [Attack rating and damage](https://anarchaeology.github.io/theory/ar-multiplier.html): how the damage multiplier grows with attack rating for each profession, next to the old numbers in common use
+- [Crit chance](https://anarchaeology.github.io/theory/crit.html): how often a landed hit crits, by Critical Increase and by how far the hit formula runs past 100%, with the measured formula
+
+## Data
+
+- [Hit chance results](https://anarchaeology.github.io/theory/data/hit-chance.json): one entry per result: AR, defense, the defender's slider (`slider`) and the attacker's (`attackerSlider`), swings made and swings landed (JSON)
+- [Nano land chance results](https://anarchaeology.github.io/theory/data/nano-chance.json): one entry per result: nano skill, nano resist, the target's slider (`slider`) and the caster's (`casterSlider`), casts made and casts landed (JSON)
+- [Damage multiplier curves](https://anarchaeology.github.io/theory/data/ar-multiplier.json): each profession's measured curve as [AR, multiplier] pairs past the soft cap (AR 1,000, multiplier 3.5), and its old number: the multiplier's gain per 400 AR past the soft cap, as a straight line (JSON)
+- [Crit chance results](https://anarchaeology.github.io/theory/data/crit.json): one entry per result: AR, defense, the defender's slider (`slider`), the attacker's Critical Increase, hits landed and how many of those crit (JSON)
+
+## Optional
+
+- [A guide to the data files, and the source code](https://raw.githubusercontent.com/Anarchaeology/theory/main/README.md)

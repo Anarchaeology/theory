@@ -264,18 +264,6 @@
   // ---- Tables ------------------------------------------------------------------------------------------------------
 
   function buildTables() {
-    // The rule at round gaps, for each count on the list.
-    const counts = [1, 2, 3, 4, 5];
-    const head = $('by-gap-head'), body = $('by-gap');
-    head.append(html('th', '', "The mob's level − the level on top"));
-    for (const n of counts) head.append(keyCell('th', colorOf(n), countName(n)));
-    for (const gap of [-40, -30, -20, -10, 0, 10, 20, 30, 40]) {
-      const tr = html('tr');
-      tr.append(html('th', 'num', signed(gap)));
-      for (const n of counts) tr.append(html('td', '', String(rule(gap, n))));
-      body.append(tr);
-    }
-
     // Every bar, test by test, in the order sent. At a bound, how many counted and who was on top can't be told.
     const rows = $('readings');
     for (const r of readings) {

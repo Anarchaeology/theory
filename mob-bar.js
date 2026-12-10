@@ -69,9 +69,8 @@
     buildChips();
     buildCalculator();
     buildTables();
-    const nobody = readings.filter(r => r.gap == null), atZero = readings.filter(r => r.gap != null && r.bar <= 0).length,
-      atMost = readings.filter(r => r.gap != null && r.bar >= MOST).length;
-    $('counts').textContent = `${nf(readings.length)} bars from ${nf(new Set(readings.map(r => `${r.test} ${r.mob}`)).size)} mobs in ${nf(tests.length)} tests: ${nf(charted.length)} inside the bounds, on the chart; ${nf(atZero)} at 0, ${nf(atMost)} at 150 and ${nf(nobody.length)} with nobody on top, in the table below.`;
+    const nobody = readings.filter(r => r.gap == null), onChart = series.reduce((a, s) => a + s.readings.length, 0);
+    $('counts').textContent = `${nf(readings.length)} values from ${nf(new Set(readings.map(r => `${r.test} ${r.mob}`)).size)} mobs in ${nf(tests.length)} tests, ${nf(onChart)} of them on the chart; the table below lists every one.`;
     $('nobody').textContent = nobody.length
       ? `Of the bars here, ${nf(nobody.length)} were sent so: ${[...new Set(nobody.map(r => r.bar))].sort((a, b) => a - b).join(', ')}.`
       : '';

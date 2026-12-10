@@ -191,7 +191,7 @@ fits only with more on the mob's list than the capture shows.
   isn't in the game's traffic, nor quite who counts: they're the rule's values the bar matched, for who was on the list.
 
 The chart draws the bars inside 0 to 150: one at a bound fits nearly any count and any level on top, so it's in the
-table; but with one alone on the list there's no case to choose, and those are rings on the chart.
+table; but with one alone on the list there's no case to choose, and those are on the chart too.
 
 More bars are a change to this file only. The rule the page draws is written in `mob-bar.js` (`PER_MEMBER`,
 `PER_LEVEL`, `MOST`), and the count colors there too (`COLORS`).

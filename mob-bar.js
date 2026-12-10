@@ -58,12 +58,12 @@
     // past that bound, which fits nearly any count and any level on top, so it pins down neither; it stays in the table.
     const charted = readings.filter(r => r.gap != null && !r.bound);
     // One series per count on the list among them, fewest first.
-    // Bars at a bound with one alone on the mob's list, drawn as rings: with one, how many counted and who
+    // Bars at a bound with one alone on the mob's list are charted too: with one, how many counted and who
     // was on top aren't guessed. With more on the list a bar at a bound fits nearly any case, so those stay in the table.
     series = [...new Set(charted.map(r => r.counted))].sort((a, b) => a - b).map(n => ({
       count: n, id: String(n), name: countName(n), color: colorOf(n),
-      readings: charted.filter(r => r.counted === n),
-      atBounds: readings.filter(r => r.gap != null && r.bound && r.counted === n && r.members.length === 1),
+      readings: charted.filter(r => r.counted === n)
+        .concat(readings.filter(r => r.gap != null && r.bound && r.counted === n && r.members.length === 1)),
     }));
 
     buildChips();
@@ -154,14 +154,6 @@
       const pts = [];
       for (let i = 0; i <= 240; i++) { const gap = LO + (HI - LO) * i / 240; pts.push(`${x(gap).toFixed(1)},${y(rule(gap, s.count)).toFixed(1)}`); }
       g.append(el('path', { d: 'M' + pts.join('L'), class: 'measured' }));
-      // Bars at a bound with one on the list: rings, bigger for more at one place, at the chart's edge when further out.
-      const ring = new Map();
-      for (const r of s.atBounds) { const k = `${within(r.gap)} ${r.bar}`; ring.set(k, (ring.get(k) || 0) + 1); }
-      for (const [k, n] of ring) {
-        const [gap, bar] = k.split(' ').map(Number);
-        g.append(el('circle', { cx: x(gap).toFixed(1), cy: y(bar).toFixed(1), r: ((narrow ? 4.2 : 5.4) + Math.sqrt(n - 1) * 1.5).toFixed(1),
-          fill: 'none', stroke: 'var(--c)', 'stroke-width': 1.5 }));
-      }
       // Bars at the same place drawn as one dot, bigger for more.
       const at = new Map();
       for (const r of s.readings) { const k = `${within(r.gap)} ${r.bar}`; at.set(k, (at.get(k) || 0) + 1); }

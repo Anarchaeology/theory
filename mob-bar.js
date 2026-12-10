@@ -144,7 +144,7 @@
       grid.append(el('line', { x1: x(g), x2: x(g), y1: m.t + ph, y2: m.t + ph + 5, class: 'axisline' }));
       grid.append(el('text', { x: x(g), y: m.t + ph + 19, 'text-anchor': g === LO ? 'start' : g === HI ? 'end' : 'middle', class: 'tick' }, signed(g)));
     }
-    grid.append(el('text', { x: m.l - 38, y: 14, class: 'axis-title' }, 'Agg/def bar position'));
+    grid.append(el('text', { x: m.l - 38, y: 14, class: 'axis-title' }, 'Agg/def bar value'));
     // The axis's name: one line where it fits, two on a narrow chart.
     const xName = ["How far the mob's level is above the level", 'of the target on top of its hate list'];
     if (narrow) xName.forEach((line, i) => grid.append(el('text', { x: m.l + pw, y: H - 19 + 14 * i, 'text-anchor': 'end', class: 'axis-title' }, line)));
@@ -255,7 +255,7 @@
     out.replaceChildren();
     if (!(mob > 0) || !(count >= 1) || (!none && !(top > 0))) { out.textContent = 'Enter the mob\'s level, how many are on its list (1 or more) and the level on top.'; return; }
     const raw = PER_MEMBER * count + (none ? 0 : PER_LEVEL * (mob - top)), v = rule(none ? null : mob - top, count);
-    out.append(html('b', 'big', String(v)), ' is the bar it fights at.');
+    out.append(html('b', 'big', String(v)), ' is the agg/def value it fights at.');
     out.append(html('span', 'sub', none
       ? `${PER_MEMBER} × ${count} on its list, nobody on top.`
       : `${PER_MEMBER} × ${count} on its list ${mob >= top ? '+' : '−'} ${PER_LEVEL} × ${Math.abs(mob - top)} level${Math.abs(mob - top) === 1 ? '' : 's'} = ${raw}${raw !== v ? `, held to ${v}` : ''}.`));

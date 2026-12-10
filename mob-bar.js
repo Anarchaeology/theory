@@ -146,7 +146,7 @@
     }
     grid.append(el('text', { x: m.l - 38, y: 14, class: 'axis-title' }, 'Agg/def bar position'));
     // The axis's name: one line where it fits, two on a narrow chart.
-    const xName = ["The mob's level minus the level of the target", 'on top of its hate list'];
+    const xName = ["How far the mob's level is above", "the target's on the top of its hate list"];
     if (narrow) xName.forEach((line, i) => grid.append(el('text', { x: m.l + pw, y: H - 19 + 14 * i, 'text-anchor': 'end', class: 'axis-title' }, line)));
     else grid.append(el('text', { x: m.l + pw, y: H - 5, 'text-anchor': 'end', class: 'axis-title' }, xName.join(' ')));
     svg.append(grid);

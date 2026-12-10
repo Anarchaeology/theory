@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-10",
-  "sourceCommit": "12d835f",
+  "sourceCommit": "a8a4db3",
   "tests": [
     "a level 220 and its level 10 attack pet on a Smooth Snake (level 4)",
     "a level 220 with its level 10 attack pet, and later a level 215 heal pet, on low-level mobs (levels 6 to 53)",
@@ -13,7 +13,8 @@
     "a level 200 alone on a Control Leech (level 210), then a second level 200",
     "one, then two, level 200s on Kyr'Ozch Ensigns (levels 183 to 195)",
     "two level 10s on a Filth Flea (level 4)",
-    "a level 151 alone on mobs of levels 127 to 195"
+    "a level 151 alone on mobs of levels 127 to 195",
+    "a level 151 alone on a Cyborg General (level 199)"
   ],
   "readings": [
     { "test": 0, "t": 55.6, "mob": "Smooth Snake", "mobLevel": 4, "members": [{ "level": 220, "player": true }, { "level": 10, "player": false }], "counted": 2, "onTop": 220, "bar": 0 },
@@ -266,6 +267,9 @@
     { "test": 11, "t": 547.6, "mob": "Veteran Ruffian", "mobLevel": 154, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 29 },
     { "test": 11, "t": 552.7, "mob": "Tough Clan Informer", "mobLevel": 159, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 44 },
     { "test": 11, "t": 633.5, "mob": "Nano-Mantis", "mobLevel": 150, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": null, "bar": 20 },
-    { "test": 11, "t": 645.3, "mob": "Skilled Clan Nanoshifter", "mobLevel": 146, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 5 }
+    { "test": 11, "t": 645.3, "mob": "Skilled Clan Nanoshifter", "mobLevel": 146, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 5 },
+    { "test": 12, "t": 139.5, "mob": "Cyborg General", "mobLevel": 199, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 150 },
+    { "test": 12, "t": 161.7, "mob": "Cyborg General", "mobLevel": 199, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 150 },
+    { "test": 12, "t": 170.8, "mob": "Cyborg General", "mobLevel": 199, "members": [{ "level": 151, "player": true }], "counted": 1, "onTop": 151, "bar": 150 }
   ]
 }

@@ -73,9 +73,10 @@
     buildTables();
     const nobody = readings.filter(r => r.gap == null), onChart = series.reduce((a, s) => a + s.readings.length, 0);
     $('counts').textContent = `${nf(readings.length)} values from ${nf(tests.length)} tests, ${nf(onChart)} of them on the chart; the table below lists every one.`;
-    // The bars just inside the bounds, within ten of either, as the data has them.
-    $('edge').textContent = [...new Set(readings.filter(r => r.told && r.bar > 0 && r.bar < MOST && (r.bar <= 10 || r.bar >= MOST - 10)).map(r => r.bar))]
-      .sort((a, b) => a - b).join(', ');
+    // The bars just inside the bounds, within ten of either, as the data has them; no sentence when there are none.
+    const edge = [...new Set(readings.filter(r => r.told && r.bar > 0 && r.bar < MOST && (r.bar <= 10 || r.bar >= MOST - 10)).map(r => r.bar))]
+      .sort((a, b) => a - b);
+    $('edge').textContent = edge.length ? `Bars just inside them read as the rule says: ${edge.join(', ')}.` : '';
     $('nobody').textContent = nobody.length
       ? `Of the bars here, ${nf(nobody.length)} were sent so: ${[...new Set(nobody.map(r => r.bar))].sort((a, b) => a - b).join(', ')}.`
       : '';

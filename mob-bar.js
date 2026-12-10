@@ -266,7 +266,7 @@
     out.append(html('b', 'big', String(v)), ' is the agg/def bar value it fights at.');
     out.append(html('span', 'sub', none
       ? `${PER_MEMBER} × ${count} target${count === 1 ? '' : 's'} on its hate list, nobody on top.`
-      : `${PER_MEMBER} × ${count} target${count === 1 ? '' : 's'} on its hate list ${mob >= top ? '+' : '−'} ${PER_LEVEL} × ${Math.abs(mob - top)} level${Math.abs(mob - top) === 1 ? '' : 's'} = ${raw}${raw !== v ? `, held to ${v}` : ''}.`));
+      : `${PER_MEMBER} × ${count} target${count === 1 ? '' : 's'} on its hate list ${mob >= top ? '+' : '−'} ${PER_LEVEL} × ${Math.abs(mob - top)} level${Math.abs(mob - top) === 1 ? '' : 's'} = ${raw < 0 ? '−' + -raw : raw}${raw !== v ? `, held to ${v}` : ''}.`));
   }
 
   // ---- Tables ------------------------------------------------------------------------------------------------------

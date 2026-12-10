@@ -53,24 +53,29 @@
 
   function init(data) {
     tests = data.tests;
-    readings = data.readings.map(r => ({ ...r, gap: r.onTop == null ? null : r.mobLevel - r.onTop, bound: r.bar <= 0 || r.bar >= MOST }));
-    // The chart's bars: those inside the bounds with someone on top. A bar at 0 or 150 says only that the rule is at or
-    // past that bound, which fits nearly any count and any level on top, so it pins down neither; it stays in the table.
-    const charted = readings.filter(r => r.gap != null && !r.bound);
-    // One series per count on the list among them, fewest first.
-    // Bars at a bound with one alone on the mob's list are charted too: with one, how many counted and who
-    // was on top aren't guessed. With more on the list a bar at a bound fits nearly any case, so those stay in the table.
+    readings = data.readings.map(r => {
+      const gap = r.onTop == null ? null : r.mobLevel - r.onTop, bound = r.bar <= 0 || r.bar >= MOST;
+      // How many counted and who was on top can be told unless the bar is at a bound with more than one on the list:
+      // there it fits nearly any count and any level on top. With nobody on top there's no gap to chart.
+      const told = !(bound && gap != null && r.members.length > 1);
+      return { ...r, gap, bound, told, charted: told && gap != null && gap >= LO && gap <= HI };
+    });
+    // The chart's bars: those told, with someone on top, inside the chart's span (further out the rule is flat, and a
+    // dot at the edge would sit at a gap it wasn't measured at). One series per count among them, fewest first.
+    const charted = readings.filter(r => r.charted);
     series = [...new Set(charted.map(r => r.counted))].sort((a, b) => a - b).map(n => ({
       count: n, id: String(n), name: countName(n), color: colorOf(n),
-      readings: charted.filter(r => r.counted === n)
-        .concat(readings.filter(r => r.gap != null && r.bound && r.counted === n && r.members.length === 1)),
+      readings: charted.filter(r => r.counted === n),
     }));
 
     buildChips();
     buildCalculator();
     buildTables();
     const nobody = readings.filter(r => r.gap == null), onChart = series.reduce((a, s) => a + s.readings.length, 0);
-    $('counts').textContent = `${nf(readings.length)} values from ${nf(new Set(readings.map(r => `${r.test} ${r.mob}`)).size)} mobs in ${nf(tests.length)} tests, ${nf(onChart)} of them on the chart; the table below lists every one.`;
+    $('counts').textContent = `${nf(readings.length)} values from ${nf(tests.length)} tests, ${nf(onChart)} of them on the chart; the table below lists every one.`;
+    // The bars just inside the bounds, within ten of either, as the data has them.
+    $('edge').textContent = [...new Set(readings.filter(r => r.told && r.bar > 0 && r.bar < MOST && (r.bar <= 10 || r.bar >= MOST - 10)).map(r => r.bar))]
+      .sort((a, b) => a - b).join(', ');
     $('nobody').textContent = nobody.length
       ? `Of the bars here, ${nf(nobody.length)} were sent so: ${[...new Set(nobody.map(r => r.bar))].sort((a, b) => a - b).join(', ')}.`
       : '';
@@ -157,7 +162,7 @@
       g.append(el('path', { d: 'M' + pts.join('L'), class: 'measured' }));
       // Bars at the same place drawn as one dot, bigger for more.
       const at = new Map();
-      for (const r of s.readings) { const k = `${within(r.gap)} ${r.bar}`; at.set(k, (at.get(k) || 0) + 1); }
+      for (const r of s.readings) { const k = `${r.gap} ${r.bar}`; at.set(k, (at.get(k) || 0) + 1); }
       for (const [k, n] of at) {
         const [gap, bar] = k.split(' ').map(Number);
         g.append(el('circle', { cx: x(gap).toFixed(1), cy: y(bar).toFixed(1), r: ((narrow ? 3.8 : 5) + Math.sqrt(n - 1) * 1.5).toFixed(1), class: narrow ? 'reading small' : 'reading' }));
@@ -252,25 +257,29 @@
     $('calc-top').disabled = none;
     const out = $('calc-out');
     out.replaceChildren();
-    if (!(mob > 0) || !(count >= 1) || (!none && !(top > 0))) { out.textContent = 'Enter the mob\'s level, how many are on its list (1 or more) and the level on top.'; return; }
+    const ok = id => { const f = $(id), v = +f.value; return f.value !== '' && Number.isInteger(v) && v >= +f.min && v <= +f.max; };
+    if (!ok('calc-mob') || !ok('calc-count') || (!none && !ok('calc-top'))) {
+      out.textContent = `Enter whole numbers: the mob's level and the level of the target on top from ${$('calc-mob').min} to ${$('calc-mob').max}, and from ${$('calc-count').min} to ${$('calc-count').max} targets on its hate list.`;
+      return;
+    }
     const raw = PER_MEMBER * count + (none ? 0 : PER_LEVEL * (mob - top)), v = rule(none ? null : mob - top, count);
     out.append(html('b', 'big', String(v)), ' is the agg/def bar value it fights at.');
     out.append(html('span', 'sub', none
-      ? `${PER_MEMBER} × ${count} on its list, nobody on top.`
-      : `${PER_MEMBER} × ${count} on its list ${mob >= top ? '+' : '−'} ${PER_LEVEL} × ${Math.abs(mob - top)} level${Math.abs(mob - top) === 1 ? '' : 's'} = ${raw}${raw !== v ? `, held to ${v}` : ''}.`));
+      ? `${PER_MEMBER} × ${count} target${count === 1 ? '' : 's'} on its hate list, nobody on top.`
+      : `${PER_MEMBER} × ${count} target${count === 1 ? '' : 's'} on its hate list ${mob >= top ? '+' : '−'} ${PER_LEVEL} × ${Math.abs(mob - top)} level${Math.abs(mob - top) === 1 ? '' : 's'} = ${raw}${raw !== v ? `, held to ${v}` : ''}.`));
   }
 
   // ---- Tables ------------------------------------------------------------------------------------------------------
 
   function buildTables() {
-    // Every bar, test by test, in the order sent. At a bound, how many counted and who was on top can't be told.
+    // Every bar, test by test, in the order sent; "–" where how many counted and who was on top can't be told.
     const rows = $('readings');
     for (const r of readings) {
       const tr = html('tr');
       // Each target on a line of its own, so a row is as tall as its list needs.
       const list = html('td');
       for (const x of r.members) list.append(html('div', '', `${x.level}${x.player ? '' : ' (pet or mob)'}`));
-      const told = !(r.bound && r.gap != null);
+      const told = r.told;
       tr.append(told ? keyCell('th', colorOf(r.counted), String(r.counted)) : html('th', '', '–'), html('td', '', r.mob), html('td', '', String(r.mobLevel)), list,
         html('td', '', !told ? '–' : r.onTop == null ? 'nobody' : String(r.onTop)), html('td', '', String(r.bar)));
       rows.append(tr);

@@ -24,26 +24,37 @@ string repo = args[0], output = args[1];
 var inv = CultureInfo.InvariantCulture;
 string folder = Path.Combine(repo, "HitData", "mob-bar");
 
-(string[] Header, List<string[]> Rows) Table(string name)
+// A table's rows, each checked to reach every column read from it (a later, optional column may be trimmed away), and the
+// place of each of those columns.
+(List<string[]> Rows, Dictionary<string, int> At) Table(string name, params string[] read)
 {
     string[] lines = File.ReadAllLines(Path.Combine(folder, name));
-    return (lines[0].Split('\t'), lines.Skip(1).Where(l => l.Length > 0).Select(l => l.Split('\t')).ToList());
+    string[] head = lines[0].Split('\t');
+    var at = read.ToDictionary(c => c, c => Array.IndexOf(head, c) is var i && i >= 0 ? i : throw new InvalidDataException($"{name}: no column {c}"));
+    int needed = at.Values.Max() + 1;
+    var rows = new List<string[]>();
+    for (int i = 1; i < lines.Length; i++)
+    {
+        if (lines[i].Length == 0) continue;
+        string[] cells = lines[i].Split('\t');
+        if (cells.Length < needed)
+            throw new InvalidDataException($"{name} line {i + 1}: {cells.Length} cells, short of the {needed} it needs");
+        rows.Add(cells);
+    }
+    return (rows, at);
 }
-int Column(string[] header, string name, string file) =>
-    Array.IndexOf(header, name) is var at && at >= 0 ? at : throw new InvalidDataException($"{file}: no column {name}");
 
-var (testHeader, testRows) = Table("tests.tsv");
-int tCapture = Column(testHeader, "capture", "tests.tsv"), tSetup = Column(testHeader, "setup", "tests.tsv");
-var tests = testRows.Select(r => (Capture: r[tCapture], Setup: r[tSetup])).ToList();
+var (testRows, tc) = Table("tests.tsv", "capture", "setup");
+var tests = testRows.Select(r => (Capture: r[tc["capture"]], Setup: r[tc["setup"]])).ToList();
 
-var (header, rows) = Table("readings.tsv");
-int capture = Column(header, "capture", "readings.tsv"), t = Column(header, "t", "readings.tsv"), mob = Column(header, "mob", "readings.tsv"),
-    mobLevel = Column(header, "mob_level", "readings.tsv"), members = Column(header, "members", "readings.tsv"),
-    reading = Column(header, "reading", "readings.tsv"), opening = Column(header, "opening", "readings.tsv"),
-    counted = Column(header, "counted", "readings.tsv"), onTop = Column(header, "on_top", "readings.tsv"),
-    rule = Column(header, "rule", "readings.tsv"), how = Column(header, "how", "readings.tsv");
+var (rows, c) = Table("readings.tsv", "capture", "t", "mob", "mob_level", "members", "reading", "opening", "counted", "on_top", "rule");
+int capture = c["capture"], t = c["t"], mob = c["mob"], mobLevel = c["mob_level"], members = c["members"], reading = c["reading"],
+    opening = c["opening"], counted = c["counted"], onTop = c["on_top"], rule = c["rule"];
 
 int Number(string s) => int.Parse(s, NumberStyles.AllowLeadingSign, inv);
+// The measured rule, as the page draws it: 20 for each counted, 3 for each level over the one on top (none: nobody on
+// top, the 20s alone), held to 0..150.
+int Rule(int mobLevel, int counted, int? top) => Math.Clamp(20 * counted + (top is int l ? 3 * (mobLevel - l) : 0), 0, 150);
 string Text(string s) => s.Replace("\\", "\\\\").Replace("\"", "\\\"");
 
 var kept = new List<string>();
@@ -52,11 +63,15 @@ foreach (string[] r in rows)
 {
     if (r[opening] == "yes") { openings++; continue; }
     if (r[rule].Length == 0) { unfit++; continue; }
-    if (r[how].Contains("more than the capture shows")) { unseen++; continue; }
+    // The fit, checked first: its count and level on top must give the bar by the rule, whatever else the row says.
+    int count = Number(r[counted]), listed = r[members].Split(',').Length, bar = Number(r[reading]);
+    int? onTopLevel = r[onTop] == "none" ? null : Number(r[onTop]);
+    int worked = Rule(Number(r[mobLevel]), count, onTopLevel);
+    if (worked != bar || Number(r[rule]) != bar)
+        throw new InvalidDataException($"readings.tsv: a {bar} at {r[capture]} {r[t]} s whose fit gives {worked} (the table says {r[rule]})");
+    if (count > listed) { unseen++; continue; }   // fits only with more on the list than the capture shows
     int test = tests.FindIndex(x => x.Capture == r[capture]);
     if (test < 0) throw new InvalidDataException($"readings.tsv: capture {r[capture]} isn't in tests.tsv");
-    int bar = Number(r[reading]);
-    if (Number(r[rule]) != bar) throw new InvalidDataException($"readings.tsv: a fit whose rule ({r[rule]}) isn't its bar ({bar})");
     string list = string.Join(", ", r[members].Split(',').Select(m => m.EndsWith('n')
         ? $"{{ \"level\": {Number(m[..^1])}, \"player\": false }}" : $"{{ \"level\": {Number(m)}, \"player\": true }}"));
     string top = r[onTop] == "none" ? "null" : Number(r[onTop]).ToString(inv);

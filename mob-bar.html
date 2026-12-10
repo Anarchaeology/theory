@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mob's agg/def bar - Anarchaeology</title>
+<meta name="description" content="What sets a mob's agg/def bar in Anarchy Online: how many are on its hate list and its level against whoever is on top, measured in game.">
+<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://anarchaeology.github.io/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anarchaeology / Theory">
+<meta property="og:title" content="A mob's agg/def bar">
+<meta property="og:description" content="What sets a mob's agg/def bar in Anarchy Online: how many are on its hate list and its level against whoever is on top, measured in game.">
+<meta property="og:image" content="https://anarchaeology.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c46a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="theory.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents: where the data is">
+</head>
+<body>
+<header class="top">
+  <div class="wrap masthead">
+    <a class="mark" href="/" aria-label="Anarchaeology, the front page"><img src="/logo.png" alt="" width="64" height="64"></a>
+    <h1><span class="trail"><a href="/">Anarchaeology</a> <span class="sep">/</span> <a href="./">Theory</a>&nbsp;<span class="sep">/</span></span> <span class="page">A mob's agg/def bar</span></h1>
+    <p class="lede">What sets the agg/def bar a mob fights at, measured in game.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="The chart">
+    <div class="card">
+      <div class="controls">
+        <div class="chips" role="group" aria-label="How many on its list, shown">
+          <span class="chips picks" id="chips"></span>
+        </div>
+      </div>
+      <div class="chart-title">
+        <h2>A mob's bar by its level over the level on top of its hate list</h2>
+        <p class="linekeys">
+          <span><i></i>the rule, for that many on its list</span>
+          <span><i class="dot"></i>bars the mobs sent</span>
+          <span id="key-bounds"><i class="dot" style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)"></i>at a bound, one alone on its list</span>
+        </p>
+      </div>
+      <div class="plot" id="plot" tabindex="0" role="slider" aria-label="The mob's level over the level on top, to read the bar at">
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="caption">Each dot is a bar a mob sent inside the bounds while someone was on top of its hate list, at the mob's level less that one's, colored by how many were on the list; the more bars at one place, the bigger the dot. Who was on top and how many counted aren't sent: they're the one case of the rule that gives that bar, for who was on the list at the time. A bar at 0 or 150 fits nearly every case, so it's in the table; but with one alone on the mob's list there's no case to choose, and those are rings, at the chart's edge when further out. <span id="counts"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The bar by how many are on its list</h2>
+    <div class="card scroll">
+      <table class="tbl">
+        <thead><tr id="by-gap-head"></tr></thead>
+        <tbody id="by-gap"></tbody>
+      </table>
+    </div>
+    <p class="prose">The rule's bar for a mob that many levels over whoever is on top of its list (under, where it's negative).</p>
+    <details class="card">
+      <summary>Every bar</summary>
+      <div class="scroll">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Counted</th>
+              <th>Mob</th>
+              <th>Its level</th>
+              <th>On its list, by level</th>
+              <th>On top</th>
+              <th>Bar</th>
+              <th>Test</th>
+            </tr>
+          </thead>
+          <tbody id="readings"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Work out a bar</h2>
+    <div class="card compare">
+      <div class="pickers">
+        <label>The mob's level <input type="number" id="calc-mob" value="230" min="1" max="400" step="1" inputmode="numeric"></label>
+        <label>On its hate list <input type="number" id="calc-count" value="3" min="1" max="20" step="1" inputmode="numeric"></label>
+        <label>Level on top <input type="number" id="calc-top" value="220" min="1" max="400" step="1" inputmode="numeric"></label>
+        <label class="opt"><input type="checkbox" id="calc-none"> Nobody clearly on top</label>
+      </div>
+      <p class="verdict" id="calc-out" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>About these numbers</h2>
+    <p class="prose"><b>The rule.</b> A mob's agg/def bar isn't a setting of its own: it's set by who is fighting it. Each one on its hate list adds 20; it gains 3 for each level it has over whoever is on top of that list, and loses 3 for each level under. The bar never goes under 0 nor over 150. <span class="formula">bar = 20 × members + 3 × (mob's level − level on top), held to 0..150</span> With nobody clearly on top, the 20s alone: <span class="formula">bar = 20 × members</span></p>
+    <p class="prose"><b>On top of the list, not its target.</b> The level that counts is whoever is on top of the mob's hate list, which isn't always whoever it's hitting: a mob can swing at a pet while its bar has the gap to its owner, or the other way round. Pets count as members, and a pet on top is the level that counts. A tank holding aggro keeps it on the tank.</p>
+    <p class="prose"><b>Nobody on top.</b> While aggro flickers between two or more on the list, a mob can send a bar with no level in it: 20, 40 or 60 for one, two or three on its list. <span id="nobody"></span></p>
+    <p class="prose"><b>The bounds.</b> No bar has gone over 150, and those the rule puts over it read 150 exactly. None has gone under 0, though the message can carry negative numbers, and those the rule puts under it read 0 exactly. Bars just inside them read as the rule says: 2, 5, 7, 10, 143, 145.</p>
+    <p class="prose"><b>When it changes.</b> A mob sends its bar as it attacks: as a fight starts, as it switches targets, and as it re-engages, which a long fight does every half minute or so. A fight's first bar doesn't follow the rule: nearly always 0, now and then 150; this page leaves those out. One who joins counts a few seconds later, and one who leaves or dies stops counting.</p>
+    <p class="prose"><b>For a tanked fight.</b> Against a tank holding aggro, a boss's bar is 20 for each on its list and 3 for each level it has over the tank, to 150: a level-230 boss against two level-220s is at 70, a level-250 one against three at 150.</p>
+    <p class="prose"><b>The tests.</b> Every bar here was read from the game's traffic as the mobs sent it. Who was on top isn't sent, nor quite who counts, so each bar is matched to the rule's few values for who was on its list at the time, as said in game while each test ran: <span id="tests"></span></p>
+    <p class="prose"><b>The data.</b> The bars on this page are in one file: <a href="data/mob-bar.json">mob-bar.json</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span id="updated"></span>
+  <span>Thanks to Faffy for creating a <a href="https://docs.google.com/spreadsheets/d/1JGKEOqTXCvGpDocd1JVplnxtdCJcMkKC4TuaMKstWxs/edit?gid=158211460#gid=158211460">damage calculator</a>, which served as a baseline for this research.</span>
+  <span class="sep" aria-hidden="true">·&nbsp;</span><a href="https://github.com/Anarchaeology/theory">GitHub<span aria-hidden="true">&nbsp;↗</span></a>
+</footer>
+
+<script src="mob-bar.js" defer></script>
+</body>
+</html>

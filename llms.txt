@@ -1,7 +1,7 @@
 # Anarchaeology Theory
 
 > How Anarchy Online's combat numbers work, measured in game: hit chance, nano land chance, the damage multiplier from
-> attack rating for each profession, and crit chance.
+> attack rating for each profession, crit chance, and a mob's agg/def bar.
 
 Each page states its formulas in plain text under "About these numbers" and links the one data file behind it. The
 charts, tables and calculators are built by each page's script, so a reader that doesn't run scripts sees the formulas
@@ -14,6 +14,7 @@ runs from -100 at full defensive to 100 at full aggressive.
 - [Nano land chance](https://anarchaeology.github.io/theory/nano-chance.html): how often a nano lands, by nano skill against nano resist and the target's slider, with the measured formula
 - [Attack rating and damage](https://anarchaeology.github.io/theory/ar-multiplier.html): how the damage multiplier grows with attack rating for each profession, next to the old numbers in common use
 - [Crit chance](https://anarchaeology.github.io/theory/crit.html): how often a landed hit crits, by Critical Increase and by how far the hit formula runs past 100%, with the measured formula
+- [A mob's agg/def bar](https://anarchaeology.github.io/theory/mob-bar.html): the agg/def bar a mob fights at, by how many are on its hate list and its level against whoever is on top of it, with the measured rule
 
 ## Data
 
@@ -21,6 +22,7 @@ runs from -100 at full defensive to 100 at full aggressive.
 - [Nano land chance results](https://anarchaeology.github.io/theory/data/nano-chance.json): one entry per result: nano skill, nano resist, the target's slider (`slider`) and the caster's (`casterSlider`), casts made and casts landed (JSON)
 - [Damage multiplier curves](https://anarchaeology.github.io/theory/data/ar-multiplier.json): each profession's measured curve as [AR, multiplier] pairs past the soft cap (AR 1,000, multiplier 3.5), and its old number: the multiplier's gain per 400 AR past the soft cap, as a straight line (JSON)
 - [Crit chance results](https://anarchaeology.github.io/theory/data/crit.json): one entry per result: AR, defense, the defender's slider (`slider`), the attacker's Critical Increase, hits landed and how many of those crit (JSON)
+- [Mob agg/def bars](https://anarchaeology.github.io/theory/data/mob-bar.json): each test's setup in a line, and one entry per bar a mob sent: its test, the mob and its level, those on its hate list by level (players or not), how many counted, the level on top (`onTop`, null for nobody) and the bar (JSON)
 
 ## Optional
 

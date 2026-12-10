@@ -14,7 +14,7 @@ runs from -100 at full defensive to 100 at full aggressive.
 - [Nano land chance](https://anarchaeology.github.io/theory/nano-chance.html): how often a nano lands, by nano skill against nano resist and the target's slider, with the measured formula
 - [Attack rating and damage](https://anarchaeology.github.io/theory/ar-multiplier.html): how the damage multiplier grows with attack rating for each profession, next to the old numbers in common use
 - [Crit chance](https://anarchaeology.github.io/theory/crit.html): how often a landed hit crits, by Critical Increase and by how far the hit formula runs past 100%, with the measured formula
-- [A mob's agg/def bar](https://anarchaeology.github.io/theory/mob-bar.html): the agg/def bar a mob fights at, by how many are on its hate list and its level against whoever is on top of it, with the measured rule
+- [Mob agg/def bar](https://anarchaeology.github.io/theory/mob-bar.html): the agg/def bar a mob fights at, by how many are on its hate list and its level against whoever is on top of it, with the measured rule
 
 ## Data
 

@@ -17,7 +17,7 @@ Plain static files, no build step.
 | `data/crit.json` | the one data file behind that page |
 | `nano-chance.html`, `nano-chance.js` | "Nano land chance": every result against nano skill over nano resist, on the measured formula's curve for each of the target's slider settings, and a calculator |
 | `data/nano-chance.json` | the one data file behind that page |
-| `mob-bar.html`, `mob-bar.js` | "A mob's agg/def bar": every bar the mobs sent inside 0 to 150 against the mob's level over the level on top of its hate list, on the rule's line for each count on the list, and a calculator |
+| `mob-bar.html`, `mob-bar.js` | "Mob agg/def bar": every bar the mobs sent inside 0 to 150 against the mob's level over the level on top of its hate list, on the rule's line for each count on the list, and a calculator |
 | `data/mob-bar.json` | the one data file behind that page |
 | `llms.txt` | for AI agents: the pages and the data files, and that the results are in the data files rather than the pages' text (served at `/theory/llms.txt`); every page's head links it |
 | `theory.css` | the look, shared by every page here (the site's colors and typefaces) |

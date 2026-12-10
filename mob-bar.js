@@ -267,10 +267,12 @@
     const rows = $('readings');
     for (const r of readings) {
       const tr = html('tr');
-      const list = r.members.map(x => `${x.level}${x.player ? '' : ' (pet or mob)'}`).join(', ');
+      // Each target on a line of its own, so a row is as tall as its list needs.
+      const list = html('td');
+      for (const x of r.members) list.append(html('div', '', `${x.level}${x.player ? '' : ' (pet or mob)'}`));
       const told = !(r.bound && r.gap != null);
-      tr.append(told ? keyCell('th', colorOf(r.counted), String(r.counted)) : html('th', '', '–'), html('td', '', r.mob), html('td', '', String(r.mobLevel)), html('td', '', list),
-        html('td', '', !told ? '–' : r.onTop == null ? 'nobody' : String(r.onTop)), html('td', '', String(r.bar)), html('td', '', String(r.test + 1)));
+      tr.append(told ? keyCell('th', colorOf(r.counted), String(r.counted)) : html('th', '', '–'), html('td', '', r.mob), html('td', '', String(r.mobLevel)), list,
+        html('td', '', !told ? '–' : r.onTop == null ? 'nobody' : String(r.onTop)), html('td', '', String(r.bar)));
       rows.append(tr);
     }
   }

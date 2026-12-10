@@ -13,7 +13,7 @@
   // One fixed color per count on the list (theory.css, --s-*, the hit chance chart's five); more than five draw in gray.
   const COLORS = { 1: 'cyan', 2: 'gold', 3: 'pink', 4: 'purple', 5: 'green' };
   const colorOf = n => (COLORS[n] ? `var(--s-${COLORS[n]})` : 'var(--muted)');
-  const countName = n => `${n} on its list`;
+  const countName = n => `${n} on its hate list`;
 
   // The chart's span of the mob's level less the level on top: wide enough for every line's slope from 0 to 150, for
   // one to four on the list (the counts with bars inside the bounds). Past it the rule is at 0 or at 150.

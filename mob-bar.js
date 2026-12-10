@@ -255,7 +255,7 @@
     out.replaceChildren();
     if (!(mob > 0) || !(count >= 1) || (!none && !(top > 0))) { out.textContent = 'Enter the mob\'s level, how many are on its list (1 or more) and the level on top.'; return; }
     const raw = PER_MEMBER * count + (none ? 0 : PER_LEVEL * (mob - top)), v = rule(none ? null : mob - top, count);
-    out.append(html('b', 'big', String(v)), ' is the agg/def value it fights at.');
+    out.append(html('b', 'big', String(v)), ' is the agg/def bar value it fights at.');
     out.append(html('span', 'sub', none
       ? `${PER_MEMBER} × ${count} on its list, nobody on top.`
       : `${PER_MEMBER} × ${count} on its list ${mob >= top ? '+' : '−'} ${PER_LEVEL} × ${Math.abs(mob - top)} level${Math.abs(mob - top) === 1 ? '' : 's'} = ${raw}${raw !== v ? `, held to ${v}` : ''}.`));

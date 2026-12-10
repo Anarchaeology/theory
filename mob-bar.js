@@ -127,7 +127,7 @@
     const plot = $('plot');
     const W = Math.max(280, plot.clientWidth - 10), narrow = W < 560;
     const H = Math.round(Math.max(290, Math.min(470, W * 0.54)));
-    const m = { t: 24, r: narrow ? 14 : 22, b: 42, l: 46 };
+    const m = { t: 24, r: narrow ? 14 : 22, b: narrow ? 56 : 42, l: 46 };
     const pw = W - m.l - m.r, ph = H - m.t - m.b;
     const vis = series.filter(isShown);
     const x = gap => m.l + (within(gap) - LO) / (HI - LO) * pw;
@@ -145,8 +145,11 @@
       grid.append(el('line', { x1: x(g), x2: x(g), y1: m.t + ph, y2: m.t + ph + 5, class: 'axisline' }));
       grid.append(el('text', { x: x(g), y: m.t + ph + 19, 'text-anchor': g === LO ? 'start' : g === HI ? 'end' : 'middle', class: 'tick' }, signed(g)));
     }
-    grid.append(el('text', { x: m.l - 38, y: 14, class: 'axis-title' }, 'Bar'));
-    grid.append(el('text', { x: m.l + pw, y: H - 5, 'text-anchor': 'end', class: 'axis-title' }, "The mob's level − the level on top"));
+    grid.append(el('text', { x: m.l - 38, y: 14, class: 'axis-title' }, 'Agg/def bar position'));
+    // The axis's name: one line where it fits, two on a narrow chart.
+    const xName = ["The mob's level minus the level of the target", 'on top of its hate list'];
+    if (narrow) xName.forEach((line, i) => grid.append(el('text', { x: m.l + pw, y: H - 19 + 14 * i, 'text-anchor': 'end', class: 'axis-title' }, line)));
+    else grid.append(el('text', { x: m.l + pw, y: H - 5, 'text-anchor': 'end', class: 'axis-title' }, xName.join(' ')));
     svg.append(grid);
 
     for (const s of vis) {

@@ -74,7 +74,6 @@
     $('nobody').textContent = nobody.length
       ? `Of the bars here, ${nf(nobody.length)} were sent so: ${[...new Set(nobody.map(r => r.bar))].sort((a, b) => a - b).join(', ')}.`
       : '';
-    $('tests').textContent = tests.map((t, i) => `${i + 1}. ${t}.`).join(' ');
     if (data.updated) {
       const d = data.updated;
       $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;

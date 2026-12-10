@@ -17,9 +17,11 @@ Plain static files, no build step.
 | `data/crit.json` | the one data file behind that page |
 | `nano-chance.html`, `nano-chance.js` | "Nano land chance": every result against nano skill over nano resist, on the measured formula's curve for each of the target's slider settings, and a calculator |
 | `data/nano-chance.json` | the one data file behind that page |
+| `mob-bar.html`, `mob-bar.js` | "Mob agg/def bar": every bar the mobs sent inside 0 to 150 against the mob's level over the level on top of its hate list, on the rule's line for each count on the list, and a calculator |
+| `data/mob-bar.json` | the one data file behind that page |
 | `llms.txt` | for AI agents: the pages and the data files, and that the results are in the data files rather than the pages' text (served at `/theory/llms.txt`); every page's head links it |
 | `theory.css` | the look, shared by every page here (the site's colors and typefaces) |
-| `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs` | write the four data files from a theorycrafter checkout |
+| `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs`, `tools/ExportMobBar.cs` | write the five data files from a theorycrafter checkout |
 
 To look at the pages on your own PC, serve this folder with any static web server (the chart page loads its data
 file, which a page opened straight from disk can't do):
@@ -33,7 +35,7 @@ work when the whole site is served together; the icon comes from the live site.
 
 ## The data files
 
-All four are written by a tool and never edited by hand.
+All five are written by a tool and never edited by hand.
 
 ### `data/ar-multiplier.json`
 
@@ -160,6 +162,41 @@ More results are a change to this file only. The measured formula the page draws
 one number set from the results is `FLAT` there, and the page says it from that wherever it states it. The slider
 settings' names and colors are there too (`SLIDERS`), the same as the hit chance page's.
 
+### `data/mob-bar.json`
+
+```
+cd tools
+dotnet run ExportMobBar.cs -- "PATH\TO\ao-theorycrafter" "..\data\mob-bar.json"
+```
+
+It reads the mob lab's tests (`HitData/mob-bar/tests.tsv` and `readings.tsv`) and keeps each bar that fits the rule
+with the members the capture shows: a fight's opening bar, which doesn't follow the rule, is left out, as is one that
+fits only with more on the mob's list than the capture shows.
+
+```
+{
+  "updated": "2026-12-10",
+  "sourceCommit": "…",
+  "tests": [ "a level 220 and its level 10 attack pet on a Smooth Snake (level 4)", ... ],
+  "readings": [
+    { "test": 0, "t": 64.5, "mob": "Smooth Snake", "mobLevel": 4, "members": [{ "level": 220, "player": true }, { "level": 10, "player": false }], "counted": 2, "onTop": 10, "bar": 22 },
+    ...
+  ]
+}
+```
+
+- `tests`: each test's setup in a line, by level; a reading's `test` is its place in this list.
+- One entry per bar: the mob and its level, those on its list by then by level (`player` false for a pet or another
+  mob), how many of them counted, the level on top (`onTop`, null with nobody on top) and the bar. Who was on top
+  isn't in the game's traffic, nor quite who counts: they're the rule's values the bar matched, for who was on the list.
+
+The chart draws the bars inside 0 to 150: one at a bound fits nearly any count and any level on top, so it's in the
+table; but with one alone on the list there's no case to choose, and those are on the chart too. A bar more than 30
+levels under or 50 over the one on top is left off the chart too (out there the rule is flat), and kept in the table.
+
+More bars are a change to this file only. The rule the page draws is written in `mob-bar.js` (`PER_MEMBER`,
+`PER_LEVEL`, `MOST`), and the count colors there too (`COLORS`).
+
 ## Chart colors
 
 **The attack rating chart.** Each of the 14 professions has one fixed color, `--p-<id>` in `theory.css`, which
@@ -208,6 +245,9 @@ node validate_palette.js "#8758c9,#e05c8c,#179fc7,#0a7e3a,#af8c11" --mode dark -
 
 **The nano land chance chart.** The hit chance chart's colors, for the target's slider settings (`SLIDERS` in
 `nano-chance.js`).
+
+**The mob agg/def bar chart.** One color per count on the mob's list, from the same five (`COLORS` in `mob-bar.js`):
+1 is `--s-cyan` to 5 `--s-green`. More than five draw in gray.
 
 **The crit chart.** One color per Critical Increase, from the same five (`COLORS` in `crit.js`): 2 is `--s-cyan` and 7
 `--s-pink`. One with no color there draws in gray.

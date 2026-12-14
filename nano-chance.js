@@ -16,11 +16,11 @@
 
   // The measured formula. Only nano skill over nano resist counts, so it takes that ratio: the hit chance formula with
   // nano skill for AR and nano resist for defense, plus a flat FLAT, held to 0..1:
-  // 50% + (NS − NR) / (NR + |NS − NR|) + (slider + 100) / 500 + FLAT. FLAT is the one number set from the results; the
+  // 50% + (NS − NR) / (NR + |NS − NR|) + (min(slider, 100) + 100) / 500 + FLAT. FLAT is the one number set from the results; the
   // page states it from here wherever it says it.
   const FLAT = 0.04;
   const clamp = v => Math.max(0, Math.min(1, v));
-  const hitFormula = (ratio, slider) => 0.5 + (ratio - 1) / (1 + Math.abs(ratio - 1)) + (slider + 100) / 500;
+  const hitFormula = (ratio, slider) => 0.5 + (ratio - 1) / (1 + Math.abs(ratio - 1)) + (Math.min(slider, 100) + 100) / 500;
   const formula = (ratio, slider) => clamp(hitFormula(ratio, slider) + FLAT);
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

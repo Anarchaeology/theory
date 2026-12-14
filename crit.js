@@ -10,7 +10,7 @@
   const COLORS = { '2': 'cyan', '7': 'pink' };
 
   // The hit formula: the hit chance before it's held at 100%, from AR, defense and the defender's slider.
-  const hitFormula = (ar, def, slider) => 0.5 + (ar - def) / (def + Math.abs(ar - def)) + (slider + 100) / 500;
+  const hitFormula = (ar, def, slider) => 0.5 + (ar - def) / (def + Math.abs(ar - def)) + (Math.min(slider, 100) + 100) / 500;
   const clamp = v => Math.max(0, Math.min(1, v));
   // Measured: 3% + Critical Increase, and past 100% a sixth of how far the hit formula runs past, held to 0..100%.
   const BASE = 0.03, PAST = 1 / 6;

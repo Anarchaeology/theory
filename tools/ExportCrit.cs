@@ -89,7 +89,7 @@ if (results.Count == 0) throw new InvalidDataException("HitData: no plan gives i
 
 // The hit formula before it's held to 0..100%, the same as the hit chance page's, to put the results in order along
 // the chart: by it, then by Critical Increase.
-static double HitFormula(int ar, int def, int slider) => 0.5 + (double)(ar - def) / (def + Math.Abs(ar - def)) + (slider + 100) / 500.0;
+static double HitFormula(int ar, int def, int slider) => 0.5 + (double)(ar - def) / (def + Math.Abs(ar - def)) + (Math.Min(slider, 100) + 100) / 500.0;
 results.Sort((a, b) =>
 {
     int byFormula = HitFormula(a.Ar, a.Def, a.Slider).CompareTo(HitFormula(b.Ar, b.Def, b.Slider));

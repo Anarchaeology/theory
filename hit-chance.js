@@ -15,9 +15,9 @@
   const sliderName = v => (SLIDERS[v] ? SLIDERS[v].name : `Slider ${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}`);
 
   // The two formulas. Only AR over defense counts in either, so both take that ratio.
-  // Measured: 50% + (AR − Def) / (Def + |AR − Def|) + (slider + 100) / 500, held to 0..1.
+  // Measured: 50% + (AR − Def) / (Def + |AR − Def|) + (min(slider, 100) + 100) / 500, held to 0..1.
   const clamp = v => Math.max(0, Math.min(1, v));
-  const formula = (ratio, slider) => clamp(0.5 + (ratio - 1) / (1 + Math.abs(ratio - 1)) + (slider + 100) / 500);
+  const formula = (ratio, slider) => clamp(0.5 + (ratio - 1) / (1 + Math.abs(ratio - 1)) + (Math.min(slider, 100) + 100) / 500);
   // The linear formula, the one in common use: AR / (√2 · Def) + slider / 500, held to 0..1.
   const linearFormula = (ratio, slider) => clamp(ratio / Math.SQRT2 + slider / 500);
 

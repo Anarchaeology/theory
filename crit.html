@@ -61,7 +61,7 @@
         <tbody id="by-formula"></tbody>
       </table>
     </div>
-    <p class="prose">The crit chance by the measured formula at each Critical Increase. Up to a hit formula of 100%, it stays at 3% + Critical Increase. Past 100%, every 6 points of hit formula over 100% add 1 point of crit chance. For example, a hit formula of 118% (approximately 3,460 AR against The Night Heart's 1,800 defense) adds 3 points to your crit chance.</p>
+    <p class="prose">The crit chance by the measured formula at each Critical Increase. Up to a hit formula of 100%, it stays at 3% + Critical Increase. Past 100%, every 6 points of hit formula over 100% add 1 point of crit chance. For example, a hit formula of 118% (approximately 2,500 AR against The Night Heart's 1,800 defense while it is at full aggressive) adds 3 points to your crit chance.</p>
     <details class="card">
       <summary>Every result</summary>
       <div class="scroll">
@@ -106,7 +106,7 @@
   <section>
     <h2>About these numbers</h2>
     <p class="prose"><b>The measured formula.</b> Crit chance is the share of landed hits that crit. <span class="formula">crit chance = 3% + Critical Increase − Critical Decrease + max(hit formula − 100%, 0) ÷ 6</span></p>
-    <p class="prose"><b>The hit formula.</b> The <a href="hit-chance.html">hit chance</a> before it's held at 100%. Past 100% every swing lands, but the formula keeps counting. The slider is the defender's, from −100 at full defensive to +100 at full aggressive. The attacker's slider has no effect on hit chance. <span class="formula">hit formula = 50% + (AR − Def) ÷ (Def + |AR − Def|) + (slider + 100) ÷ 500</span></p>
+    <p class="prose"><b>The hit formula.</b> The <a href="hit-chance.html">hit chance</a> before it's held at 100%. Past 100% every swing lands, but the formula keeps counting. The slider is the defender's, from −100 at full defensive to +100 at full aggressive. Agg/def past +100 counts as 100. The attacker's slider has no effect on hit chance. <span class="formula">hit formula = 50% + (AR − Def) ÷ (Def + |AR − Def|) + (min(slider, 100) + 100) ÷ 500</span></p>
     <p class="prose"><b>Critical Increase.</b> The attacker's Critical Increase, as items, perks, and buffs list it.</p>
     <p class="prose"><b>Critical Decrease.</b> The defender's Critical Decrease, taken off the attacker's crit chance. It was 0 in every test on this page, so the chart, the tables and the calculator leave it out.</p>
     <p class="prose"><b>The results.</b> Two players swung at each other at a range of AR, defense and the defender's slider, and the crits among the hits that landed were counted. <span id="fit"></span></p>

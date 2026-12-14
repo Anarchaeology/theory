@@ -6,7 +6,8 @@
 Each page states its formulas in plain text under "About these numbers" and links the one data file behind it. The
 charts, tables and calculators are built by each page's script, so a reader that doesn't run scripts sees the formulas
 but not the results: read those from the data files below, one small JSON file per page, results only. Every slider
-runs from -100 at full defensive to 100 at full aggressive.
+runs from -100 at full defensive to 100 at full aggressive. Agg/def past 100 (a mob's bar can reach 150) counts as
+100 for hit chance, nano land chance and the crit page's hit formula, and in full for attack speed.
 
 ## Pages
 

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mob weapon damage - Anarchaeology</title>
+<meta name="description" content="How hard a mob's weapon hits land in Anarchy Online: the boost to its AR from its hate list and its level, the caps, and what AC and reflect take off, measured in game.">
+<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://anarchaeology.github.io/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anarchaeology / Theory">
+<meta property="og:title" content="Mob weapon damage">
+<meta property="og:description" content="How hard a mob's weapon hits land in Anarchy Online: the boost to its AR from its hate list and its level, the caps, and what AC and reflect take off, measured in game.">
+<meta property="og:image" content="https://anarchaeology.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c46a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="theory.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents: where the data is">
+</head>
+<body>
+<header class="top">
+  <div class="wrap masthead">
+    <a class="mark" href="/" aria-label="Anarchaeology, the front page"><img src="/logo.png" alt="" width="64" height="64"></a>
+    <h1><span class="trail"><a href="/">Anarchaeology</a> <span class="sep">/</span> <a href="./">Theory</a>&nbsp;<span class="sep">/</span></span> <span class="page">Mob weapon damage</span></h1>
+    <p class="lede">How hard a mob hits, measured in game.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="The chart">
+    <div class="card">
+      <div class="controls">
+        <div class="chips" role="group" aria-label="How many on its hate list, shown">
+          <span class="chips picks" id="chips"></span>
+        </div>
+      </div>
+      <div class="chart-title">
+        <h2 style="flex-basis: 100%">The boost to a mob's AR against the level of the target at the top of its hate list</h2>
+        <p class="linekeys">
+          <span><i></i>the formula, for that many on its hate list</span>
+          <span><i class="dot"></i>a hit, with its boost derived from its damage</span>
+        </p>
+      </div>
+      <div class="plot" id="plot" tabindex="0" role="slider" aria-label="The mob's level over the level on top, to read the boost at">
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="caption">The chart shows that mobs hit harder when more targets are on their hate list, and when the target on top of their hate list is a lower level. Each dot is a hit a mob landed, colored by how many targets were on its hate list. <span id="counts"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How a hit is worked out</h2>
+    <p class="prose">Every hit goes through these steps in this order, each working on what the one before it left. They're the same for bosses and normal mobs, and against solo players, teams, and players with pets or charms.</p>
+    <ol class="prose steps">
+      <li><b>Agg/def.</b> It starts with the rule behind the mob's <a href="mob-bar.html">agg/def bar</a>: 20 for each target on its hate list (including pets and charms), and 3 for each level it has over the target on top, or minus 3 for each level under. <span class="formula">agg/def = 20 × # of targets + 3 × (mob's level − level of the target on top), held within [0, 150]</span></li>
+      <li><b>Boost.</b> An eighth of that is the boost, in percent, capped at 18%. <span class="formula">boost % = agg/def ÷ 8, rounded down, held within [0, 18]</span></li>
+      <li><b>Boosted AR.</b> The boost raises the mob's weapon skill, the skill it attacks with. AAO buffs and debuffs aren't boosted. <span class="formula">boosted AR = weapon skill × (1 + boost %), rounded down, ± AAO</span></li>
+      <li><b>AR cap.</b> Boosted AR is capped at ~3,950, or at the MBS of the weapon the mob is holding if that's lower. This is similar to players, who also have <a href="ar-multiplier.html">AR scaling caps</a>, limited by the MBS of their weapons.</li>
+      <li><b>Min, max and crit bonus.</b> Each of the attack's three numbers grows with boosted AR, rounded up. <span class="formula">min = attack's min × (1 + boosted AR ÷ 400)</span> <span class="formula">max = attack's max × (1 + boosted AR ÷ 400)</span> <span class="formula">crit bonus = attack's crit bonus × (1 + boosted AR ÷ 400)</span></li>
+      <li><b>AC.</b> A tenth of the target's AC comes off that max, never taking it below the min. It doesn't touch the crit bonus. <span class="formula">max = max − AC ÷ 10, no lower than min</span></li>
+      <li><b>The hit.</b> A normal hit is a random roll between the min and the max, with every value equally likely. A crit doesn't roll: it's always the max plus the crit bonus. <span class="formula">normal hit = min to max, rolled randomly</span> <span class="formula">crit = max + crit bonus</span></li>
+      <li><b>Damage buffs and debuffs.</b> These add a flat amount to every hit the mob lands, or take off a flat amount, crits included. Unlike AC, a debuff can take a hit below the min. <span class="formula">damage = hit + damage buffs − damage debuffs</span></li>
+      <li><b>Glancing hits.</b> Some normal hits glance, for half damage. The chance comes from the target's Deflect: 1% for every 300, up to 10% at 3,000. A glance is rolled before a crit, so a hit that glances can't crit. <span class="formula">glance % = Deflect ÷ 300, held within [0, 10]</span> <span class="formula">damage = damage ÷ 2, if it glances</span></li>
+      <li><b>Damage cap.</b> A mob's big hits are cut down the way a player's Full Auto is. After AC has come off, only half of the damage past 10,000 counts, and only a quarter of the damage past 13,000. For example, a hit that's still 14,000 after AC is cut to 11,750.</li>
+      <li><b>Reflect.</b> The target's reflect takes its percentage off whatever damage is left after the steps above. <span class="formula">damage = damage × (1 − reflect %)</span></li>
+      <li><b>Absorb.</b> An absorb shield on the target eats what it can of the damage that's left, and whatever it can't eat lands. <span class="formula">damage = damage − what's left on the shield, no lower than 0</span></li>
+      <li><b>Damage to nano or pet.</b> Last, some buffs move a percentage of the damage from the target's health to their nano or their pet. An absorb shield comes first, and it takes the full hit: these buffs don't make that hit any smaller. Only damage that gets past the shield is split. <span class="formula">damage taken = damage × (1 − damage to nano or pet %)</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Work out a mob's boost</h2>
+    <div class="card compare">
+      <div class="pickers">
+        <label>The mob's level <input type="number" id="calc-mob" value="230" min="1" max="400" step="1" inputmode="numeric"></label>
+        <label>Targets on its hate list <input type="number" id="calc-count" value="3" min="1" max="20" step="1" inputmode="numeric"></label>
+        <label>Level of the target on top <input type="number" id="calc-top" value="220" min="1" max="400" step="1" inputmode="numeric"></label>
+      </div>
+      <p class="verdict" id="calc-out" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <details class="card">
+      <summary>Every hit</summary>
+      <div class="scroll">
+        <table class="tbl many">
+          <thead>
+            <tr>
+              <th>Mob</th>
+              <th>Its level</th>
+              <th>Level on top</th>
+              <th>On its hate list</th>
+              <th>Boost</th>
+              <th>AAO</th>
+              <th>AR</th>
+              <th>Target's AC</th>
+              <th>Damage buff or debuff</th>
+              <th>Hit</th>
+              <th>By the formula</th>
+              <th>Seen</th>
+            </tr>
+          </thead>
+          <tbody id="hits"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>About these numbers</h2>
+    <p class="prose"><b>In a team.</b> An extra target is worth 2.5% before rounding, so each one really adds 2% or 3%. On a mob of your own level, one to eight targets give 2, 5, 7, 10, 12, 15, 17 and 18%. A mob far below its target has to make up the levels first: the Trash King (level 145) would need twelve level 220s on him for his first 1%.</p>
+    <p class="prose"><b>Huge hits.</b> AC and damage debuffs do less against huge hits, because the damage cap would have cut much of that damage anyway. Past 10,000 they're worth half, and past 13,000 a quarter: a debuff of 294 took only 74 off one of Anansi's Left Hand's crits. Reflect and absorbs come after the cap, so they keep their full value.</p>
+    <p class="prose"><b>AAO debuffs on a capped mob.</b> On a mob over its AR cap, a debuff does nothing to its damage until it brings the AR under the cap. Taking 499 AAO off Anansi's Left Hand left his crits exactly the same. However, the cap only limits damage. A debuff still lowers the mob's <a href="hit-chance.html">hit chance</a>, so it misses more.</p>
+    <p class="prose"><b>A weapon it holds.</b> A player weapon in a mob's hand gives its damage type, skill, MBS, equip bonuses and procs, but the damage range stays the mob's own. It can hold a boss back: with his Dreadloch Modified Shark, Ground Chief Mikkelsen is capped at 2,700 AR, while his punches and kicks reach 3,093.</p>
+    <p class="prose"><b>When it changes.</b> The boost lags a hit or two after the mob switches target, and a fight's first hits can have none. Otherwise it follows even short changes: T.I.M. (level 100), on a level 60, had a smallest hit of 655 with one target on his hate list and 659 while another mob was on it too, just as the formula gives.</p>
+    <p class="prose"><b>Adds with a fixed bar.</b> The boost goes with a mob's agg/def bar, except for summoned adds whose bar is fixed: Abmouth's Infectors stay at 100 and hit with no boost. Pets and charmed mobs may hit with no boost too, but that hasn't been tested yet.</p>
+    <p class="prose"><b>Its attack.</b> When a mob attacks, the game sends a message, SpecialAttackWeapon, that names its weapons by item ID. For most of these mobs it was read from the game's network packets, and the weapons looked up in the live game's item database, which is public on sites like AOGalaxy. Each weapon is a pair, one at QL 1 and one at QL 400. Its QL is the mob's level, so its min, max and crit bonus sit on a straight line between the two. For example, a level 210 Heckler of Harmony's kick is <a href="https://www.aogalaxy.com/_items/item.php?aoid=237976">9–16 (7) at QL 1</a> and <a href="https://www.aogalaxy.com/_items/item.php?aoid=237977">360–1,050 (360) at QL 400</a>, the crit bonus in brackets, so it's 193–558 (192) at QL 210. This gives the attack's damage, not the mob's skill. A player weapon a mob holds isn't in that message: Mikkelsen's was recognized by its looks, and its MBS looked up the same way.</p>
+    <p class="prose"><b>Weapon skill.</b> Martial arts for a mob's own attacks, or the held weapon's skill when it holds one. The game doesn't show it to players, but a crit can give it away. A mob five or more levels under its only target has no boost, so with no AAO on it, its AR is its weapon skill: <span class="formula">AR = 400 × ((crit + target's AC ÷ 10) ÷ (attack's max + crit bonus) − 1)</span> That Heckler's kick crit a level 220 with 5,000 AC for 3,044, which gives about 1,490. This works on a crit that's under 10,000, on a target with no reflect. If the target has enough AC to cut the max down to the min, use the attack's min in place of its max, and leave the AC out. A normal hit works there too, without the crit bonus, since they're all the min. If the mob has a damage buff, take that off the hit first.</p>
+    <p class="prose"><b>Which skills were measured.</b> A hit shows a mob's boosted AR, but not how much of that is skill and how much is boost. Twelve of the mobs here, of levels 80 to 215, also hit a target that gave them no boost, which shows their skill on its own: the two Cyborg Generals for both their fists and a weapon they held. Those twelve are enough to give the formula on their own: past a fight's first moments, all 46 of their other hits match it to the whole percent. Mobs above level 215 can't be measured that way, since they have some boost against any player.</p>
+    <p class="prose"><b>The hits.</b> Normal hits are random, so most of them can't be checked against the formula. The hits here are the ones that can, because they're always the same size: crits, and the smallest hit a mob can land. <span id="fit"></span> They're from mobs of levels 30 to 300. A Real Mean Convict's crits are left out: two were 9 and 10 over, likely from a buff it cast between them.</p>
+    <p class="prose"><b>How the boost was worked out.</b> In three parts:</p>
+    <ol class="prose steps">
+      <li><b>The levels.</b> Eleven mobs each hit characters of different levels, one at a time. For example, the same Ace Bandit (level 215) had no boost against a level 220, 7% against a level 201 and 8% against a level 200. Another 22 mobs were each fought by one character, alone. They fill in what those eleven don't cover: the climb from 23 to 40 levels above, bosses up to 80 above, and mobs as low as level 30. Most of their skills weren't measured on their own, so they back the formula up more than they prove it.</li>
+      <li><b>The hate list.</b> A Heckler of Harmony (level 210) hit one character while others joined in. On a level 220, its boost went from 0 to 16% as its list grew from one to eight. On a level 200, it started at 6% and reached the 18% cap with six.</li>
+      <li><b>Predicting a fight.</b> Before a fight with the Trash King (level 145), the formula gave what he'd hit a level 151 for as more targets joined his hate list. The level 151 had enough AC that every normal hit was his smallest.</li>
+    </ol>
+    <div class="card scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>On his hate list</th>
+            <th>Boost</th>
+            <th>By the formula</th>
+            <th>Seen</th>
+          </tr>
+        </thead>
+        <tbody id="boost-test"></tbody>
+      </table>
+    </div>
+    <p class="prose">On a level 220, with about the same list, he hit for 830 all 31 times after his first: too far below the target on top for any boost. AAO isn't boosted with the rest: on the level 151, a debuff of 244 took 244 off his AR, both with no boost and with a 10% one.</p>
+    <p class="prose"><b>How the order was worked out.</b> The steps after the hit were put in order on the Trash King too, again with enough AC that every normal hit was his smallest, 830. The damage cap was placed by two bosses' crits, at the end of the table.</p>
+    <div class="card scroll">
+      <table class="tbl tested">
+        <thead>
+          <tr>
+            <th>What was on</th>
+            <th>Hit for</th>
+            <th>What it shows</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th class="words">A debuff of 37 on his damage</th><td>793</td><td></td></tr>
+          <tr><th class="words">That debuff, with 13% reflect</th><td>690</td><td>The debuff comes before reflect.</td></tr>
+          <tr><th class="words">That debuff, on a glancing hit</th><td>396</td><td>The debuff comes before the glance.</td></tr>
+          <tr><th class="words">30% reflect</th><td>581</td><td></td></tr>
+          <tr><th class="words">30% reflect, with an absorb shield of 834</th><td>0, then 328</td><td>Reflect comes before the absorb: the shield took 581 from the first hit and its last 253 from the next.</td></tr>
+          <tr><th class="words">25% damage to nano, from Superior Nanobot Shelter</th><td>623</td><td>The other 207 cost 228 nano, at that buff's multiplier of 110%.</td></tr>
+          <tr><th class="words">That buff, with an absorb shield of 834</th><td>0</td><td>The absorb comes before damage to nano: the shield took the full 830, and no nano was lost.</td></tr>
+          <tr><th class="words">25% damage to pet, with 30% reflect</th><td>437</td><td>Damage to pet runs together with a reflect shield. Superior Nanobot Shelter doesn't.</td></tr>
+          <tr><th class="words">Both, with an absorb shield</th><td>0</td><td>The absorb comes before damage to pet: the shield took the full 581.</td></tr>
+          <tr><th class="words">Anansi's Left Hand's crit, past the damage cap</th><td>11,654</td><td></td></tr>
+          <tr><th class="words">The same, with a debuff of 294 on his damage</th><td>11,580</td><td>The debuff comes before the damage cap: past 13,000, only a quarter of it counts.</td></tr>
+          <tr><th class="words">Ground Chief Mikkelsen's crit, with 30% reflect</th><td>7,353</td><td>The damage cap comes before reflect. The other way round, it would be about 7,700.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose"><b>Less sure.</b> The AR cap of ~3,950 is measured on one boss, Anansi's Left Hand. Two of The Beast's crits, taken from a video, agree, but the AC and reflect of the player it hit are likely rather than certain, so they aren't among the hits here. That the AR cap doesn't limit hit chance was seen with a held weapon's MBS, and is taken to be the same for the ~3,950. The damage cap is measured on crits, up to about 14,700 before it; normal hits are taken to work the same way. The chance to glance wasn't measured here. That a glance is rolled before a crit was seen on players, and is taken to be the same for mobs. Nanos aren't covered.</p>
+    <p class="prose"><b>The data.</b> The hits on this page are in one file: <a href="data/mob-damage.json">mob-damage.json</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span id="updated"></span>
+  <span>Thanks to Faffy for creating a <a href="https://docs.google.com/spreadsheets/d/1JGKEOqTXCvGpDocd1JVplnxtdCJcMkKC4TuaMKstWxs/edit?gid=158211460#gid=158211460">damage calculator</a>, which served as a baseline for this research.</span>
+  <span class="sep" aria-hidden="true">·&nbsp;</span><a href="https://github.com/Anarchaeology/theory">GitHub<span aria-hidden="true">&nbsp;↗</span></a>
+</footer>
+
+<script src="mob-damage.js" defer></script>
+</body>
+</html>

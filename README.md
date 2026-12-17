@@ -19,9 +19,11 @@ Plain static files, no build step.
 | `data/nano-chance.json` | the one data file behind that page |
 | `mob-bar.html`, `mob-bar.js` | "Mob agg/def bar": every bar the mobs sent inside 0 to 150 against the mob's level over the level on top of its hate list, on the rule's line for each count on the list, and a calculator |
 | `data/mob-bar.json` | the one data file behind that page |
+| `mob-damage.html`, `mob-damage.js` | "Mob weapon damage": the boost to a mob's AR, worked back from each hit, against the mob's level over the level on top of its hate list, on the formula's line for each count on the list; every step of a hit, and a calculator for the boost |
+| `data/mob-damage.json` | the one data file behind that page |
 | `llms.txt` | for AI agents: the pages and the data files, and that the results are in the data files rather than the pages' text (served at `/theory/llms.txt`); every page's head links it |
 | `theory.css` | the look, shared by every page here (the site's colors and typefaces) |
-| `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs`, `tools/ExportMobBar.cs` | write the five data files from a theorycrafter checkout |
+| `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs`, `tools/ExportMobBar.cs`, `tools/ExportMobDamage.cs` | write the six data files from a theorycrafter checkout |
 
 To look at the pages on your own PC, serve this folder with any static web server (the chart page loads its data
 file, which a page opened straight from disk can't do):
@@ -35,7 +37,7 @@ work when the whole site is served together; the icon comes from the live site.
 
 ## The data files
 
-All five are written by a tool and never edited by hand.
+All six are written by a tool and never edited by hand.
 
 ### `data/ar-multiplier.json`
 
@@ -197,6 +199,45 @@ levels under or 50 over the one on top is left off the chart too (out there the 
 More bars are a change to this file only. The rule the page draws is written in `mob-bar.js` (`PER_MEMBER`,
 `PER_LEVEL`, `MOST`), and the count colors there too (`COLORS`).
 
+### `data/mob-damage.json`
+
+```
+cd tools
+dotnet run ExportMobDamage.cs -- "PATH\TO\ao-theorycrafter" "..\data\mob-damage.json"
+```
+
+It reads the measured hits (`HitData/mob-damage/hits.tsv`), works each out again by the formula and stops if one doesn't
+come to what the table says. Hits it leaves out by name are in the tool (`leftOut`).
+
+```
+{
+  "updated": "2026-12-17",
+  "sourceCommit": "df3bb2b",
+  "hits": [
+    { "mob": "Trash King", "mobLevel": 145, "skill": 692, "aao": 0, "min": 304, "max": 449, "critBonus": 219, "added": 0, "weapon": null, "mbs": null, "targets": 2, "onTop": 151, "ac": 5205, "reflect": 0, "early": false, "boost": 2, "ar": 705, "hit": "smallest", "seen": 840, "formula": 840 },
+    ...
+  ]
+}
+```
+
+- One entry per hit: the mob, its level, its weapon skill (a best guess that fits the boost pattern, checked by
+  measurement for twelve of the mobs; null for a hit at an AR cap, which can't show it) and AAO; its attack's own `min`,
+  `max` and `critBonus`, before AR; `added`, damage added by buffs or taken off by debuffs; the weapon it holds where
+  that matters, and its `mbs` where that's the cap (null otherwise).
+- `targets`: how many were on its hate list; `onTop`: the level of the one on top, which is the one hit; that one's `ac`
+  to this damage and `reflect` percent. `targets` and `boost` are null where the count wasn't noted: hits at the mob's AR
+  cap, where it makes no difference.
+- `early`: a fight's first moments, when the boost isn't the formula's yet; `boost` is then what the hit showed.
+- `boost` and `ar` by the formula, `hit` (a `crit` or the `smallest` of a normal hit's range), and the damage `seen` and
+  by the `formula`.
+
+The page works a hit's boost back from its damage (`boostOf` in `mob-damage.js`). The chart leaves out a hit that can't
+tell one percent from the next (its AR capped, or a percent worth under 5 damage), one from a fight's first moments, and
+one past the chart's edges; the table has them all.
+
+More hits are a change to this file only. The page's steps are written in `mob-damage.html`, and again in
+`mob-damage.js` (`rule`, `sizeAt`).
+
 ## Chart colors
 
 **The attack rating chart.** Each of the 14 professions has one fixed color, `--p-<id>` in `theory.css`, which
@@ -248,6 +289,9 @@ node validate_palette.js "#8758c9,#e05c8c,#179fc7,#0a7e3a,#af8c11" --mode dark -
 
 **The mob agg/def bar chart.** One color per count on the mob's list, from the same five (`COLORS` in `mob-bar.js`):
 1 is `--s-cyan` to 5 `--s-green`. More than five draw in gray.
+
+**The mob weapon damage chart.** The same colors for the same counts (`COLORS` in `mob-damage.js`). Its lines go past
+five, so each is also numbered where it reaches the top.
 
 **The crit chart.** One color per Critical Increase, from the same five (`COLORS` in `crit.js`): 2 is `--s-cyan` and 7
 `--s-pink`. One with no color there draws in gray.

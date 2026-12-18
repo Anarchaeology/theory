@@ -88,8 +88,12 @@
     buildCalculator();
     buildTables();
     $('counts').textContent = `${nf(charted.length)} of the ${nf(hits.length)} hits measured are on the chart; the rest are past its edges, capped, too small to be sure of their boost, or from a fight's first moments while the mob's agg/def is still settling.`;
-    const close = hits.filter(h => Math.abs(h.seen - h.formula) <= 2).length;
-    $('fit').textContent = `Of the ${nf(hits.length)} hits here, ${nf(close)} are within 2 damage of the formula.`;
+    // The hits that check the formula: all but a fight's first, whose boost is the one the hit itself showed.
+    const checks = hits.filter(h => !h.early), close = checks.filter(h => Math.abs(h.seen - h.formula) <= 2).length;
+    const first = hits.length - checks.length;
+    $('fit').textContent = first
+      ? `There are ${nf(hits.length)} hits here. ${nf(first)} of them ${first === 1 ? 'is' : 'are'} from a fight's first moments, when the boost isn't the formula's yet, so ${first === 1 ? "it doesn't" : "they don't"} check it; the table of every hit marks ${first === 1 ? 'it' : 'them'} "early". Of the other ${nf(checks.length)}, ${nf(close)} are within 2 damage of the formula.`
+      : `Of the ${nf(hits.length)} hits here, ${nf(close)} are within 2 damage of the formula.`;
     if (data.updated) {
       const d = data.updated;
       $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;
@@ -285,11 +289,12 @@
       tr.append(html('th', '', String(h.targets)), html('td', '', `${h.boost}%`), html('td', '', nf(h.formula)), html('td', '', nf(h.seen)));
       $('boost-test').append(tr);
     }
-    // Every hit, as the file has them; "–" for no AAO or damage buff, and where how many were on the list isn't known.
+    // Every hit, as the file has them; "–" for no AAO or damage buff, where how many were on the list isn't known, and
+    // for the formula's damage on a fight's first hits, which it doesn't give.
     for (const h of hits) {
       const tr = html('tr');
       tr.append(html('th', 'words', h.mob));
-      for (const v of [h.mobLevel, h.onTop, h.targets ?? '–', h.boost == null ? '–' : `${h.boost}%`, h.aao ? signed(h.aao) : '–', nf(h.ar), nf(h.ac), h.added ? signed(h.added) : '–', h.hit === 'smallest' ? 'normal, min' : h.hit, nf(h.formula), nf(h.seen)]) tr.append(html('td', '', String(v)));
+      for (const v of [h.mobLevel, h.onTop, h.targets ?? '–', h.boost == null ? '–' : `${h.boost}%`, h.aao ? signed(h.aao) : '–', nf(h.ar), nf(h.ac), h.added ? signed(h.added) : '–', (h.hit === 'smallest' ? 'normal, min' : h.hit) + (h.early ? ', early' : ''), h.formula == null ? '–' : nf(h.formula), nf(h.seen)]) tr.append(html('td', '', String(v)));
       $('hits').append(tr);
     }
   }

@@ -64,7 +64,8 @@ for (int i = 1; i < lines.Length; i++)
     string weapon = Regex.Replace(r[held], @"\s*\(.*\)$", "");
     if (weapon.StartsWith("a ") || weapon.Contains('_')) weapon = "a weapon";
 
-    // The hit worked out again. Early in a fight the boost isn't the formula's yet: there it's the table's own.
+    // The hit worked out again. Early in a fight the boost isn't the formula's yet: there it's the table's own, the one the
+    // hit showed, so the hit doesn't check the formula and no damage by the formula is written for it.
     bool early = why.StartsWith("early in the fight");
     int b = early ? Number(r[boost]) : Math.Clamp(20 * targets + 3 * (mobLevel - onTop), 0, 150) / 8;
     int uncapped = Number(r[skill]) * (100 + b) / 100 + Number(r[aao]), cap = Math.Min(3950, mbs ?? 3950), worked = Math.Min(uncapped, cap);
@@ -92,7 +93,7 @@ for (int i = 1; i < lines.Length; i++)
              $"\"min\": {min}, \"max\": {max}, \"critBonus\": {crit}, \"added\": {Number(r[flat])}, " +
              $"\"weapon\": {(weapon.Length == 0 ? "null" : Text(weapon))}, \"mbs\": {(mbs is int m ? m.ToString(inv) : "null")}, " +
              $"\"targets\": {(uncounted ? "null" : targets.ToString(inv))}, \"onTop\": {onTop}, \"ac\": {Number(r[targetAc])}, \"reflect\": {Number(r[reflect])}, " +
-             $"\"early\": {(early ? "true" : "false")}, \"boost\": {(uncounted ? "null" : b.ToString(inv))}, \"ar\": {worked}, \"hit\": \"{r[hit]}\", \"seen\": {Number(r[seen])}, \"formula\": {damage} }}");
+             $"\"early\": {(early ? "true" : "false")}, \"boost\": {(uncounted ? "null" : b.ToString(inv))}, \"ar\": {worked}, \"hit\": \"{r[hit]}\", \"seen\": {Number(r[seen])}, \"formula\": {(early ? "null" : damage.ToString(inv))} }}");
 }
 if (kept.Count == 0) throw new InvalidDataException("hits.tsv: no hits kept");
 // The page says the video's hits aren't among its own: none found means the table's note on them has changed.

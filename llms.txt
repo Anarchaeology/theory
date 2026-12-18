@@ -16,7 +16,7 @@ runs from -100 at full defensive to 100 at full aggressive. Agg/def past 100 (a 
 - [Attack rating and damage](https://anarchaeology.github.io/theory/ar-multiplier.html): how the damage multiplier grows with attack rating for each profession, next to the old numbers in common use
 - [Crit chance](https://anarchaeology.github.io/theory/crit.html): how often a landed hit crits, by Critical Increase and by how far the hit formula runs past 100%, with the measured formula
 - [Mob agg/def bar](https://anarchaeology.github.io/theory/mob-bar.html): the agg/def bar value a mob fights at, set by how many targets are on its hate list and its level relative to whichever target is on top, with the measured rule
-- [Mob weapon damage](https://anarchaeology.github.io/theory/mob-damage.html): how hard a mob hits, step by step under "How a hit is worked out": the boost to its AR from its hate list and its level, the AR cap, its attack's damage, the target's AC, damage buffs and debuffs, glancing hits, the damage cap, reflect, absorb shields and damage to nano or pet
+- [Mob weapon damage](https://anarchaeology.github.io/theory/mob-damage.html): how hard a mob hits, step by step under "How a hit is worked out": the boost to its AR from its hate list and its level against its target's, the AR cap, its attack's damage, the target's AC, damage buffs and debuffs, glancing hits, the damage cap, reflect, absorb shields and damage to nano or pet
 
 ## Data
 

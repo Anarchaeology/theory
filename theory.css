@@ -196,6 +196,11 @@ input[type="range"] { accent-color: var(--notum); flex: 1 1 12rem; min-width: 8r
 .formula { display: block; margin-top: 0.3rem; font: 0.9rem var(--mono); color: var(--ink); }
 /* A formula stays on one line where the screen has the room, even past the paragraph's own width. */
 @media (min-width: 720px) { .formula { white-space: nowrap; } }
+/* The steps a number is worked out in, one under the other. */
+.steps { margin: 0; padding-left: 1.9rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+/* Indented, their longest formula needs a little more room than the others' to stay on one line. */
+@media (max-width: 959px) { .steps .formula { white-space: normal; } }
+.steps li::marker { color: var(--ink); font-family: var(--mono); font-size: 0.9em; }
 .group-label { font-size: 0.85rem; color: var(--muted); align-self: center; margin-right: 0.2rem; }
 .chips .chips { flex: 0 1 auto; }
 
@@ -216,6 +221,12 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .tbl .gap { color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }
 .tbl .none { color: var(--muted); }
 .unmeasured { color: var(--muted); font-size: 0.9rem; max-width: 80ch; }
+/* A table of many columns, closer together. */
+.tbl.many th, .tbl.many td { padding-inline: 0.55rem; }
+/* A table whose last column is words: that column reads from the left and wraps. */
+.tbl.tested th:last-child, .tbl.tested td:last-child { text-align: left; }
+.tbl.tested td:last-child { font-family: var(--body); color: var(--muted); white-space: normal; min-width: 14rem; }
+@media (max-width: 640px) { .tbl.tested tbody th.words, .tbl.tested td, .tbl.tested td:last-child { white-space: normal; min-width: 0; } }
 details.card > summary { cursor: pointer; padding: 0.7rem 0.9rem; color: var(--ink); }
 details.card[open] > summary { border-bottom: 1px solid var(--line); }
 

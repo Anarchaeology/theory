@@ -221,12 +221,12 @@ come to what the table says. Hits it leaves out by name are in the tool (`leftOu
 ```
 
 - One entry per hit: the mob, its level, its weapon skill (a best guess that fits the boost pattern, checked by
-  measurement for twelve of the mobs; null for a hit at an AR cap, which can't show it) and AAO; its attack's own `min`,
-  `max` and `critBonus`, before AR; `added`, damage added by buffs or taken off by debuffs; the weapon it holds where
-  that matters, and its `mbs` where that's the cap (null otherwise).
+  measurement for twelve of the mobs; null for a hit at an AR scaling cap, which can't show it) and AAO; its attack's
+  own `min`, `max` and `critBonus`, before AR; `added`, damage added by buffs or taken off by debuffs; the weapon it
+  holds where that matters, and its `mbs` where that's the cap (null otherwise).
 - `targets`: how many were on its hate list; `onTop`: the level of the one on top, which is the one hit; that one's `ac`
   to this damage and `reflect` percent. `targets` and `boost` are null where the count wasn't noted: hits at the mob's AR
-  cap, where it makes no difference.
+  scaling cap, where it makes no difference.
 - `early`: a fight's first moments, when the boost isn't the formula's yet. `boost` and `ar` are then what the hit
   showed, and `formula` is null: these hits don't check the formula, and the page leaves them out of its count.
 - `boost` and `ar` by the formula, `hit` (a `crit` or the `smallest` of a normal hit's range), and the damage `seen` and

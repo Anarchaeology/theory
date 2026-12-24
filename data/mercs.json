@@ -352,7 +352,7 @@
       { "since": "25 seconds or more", "procs": 9, "drained": 9 }
     ],
     "chances": [
-      { "mobs": "Ian Warr, Peter Lee and Ris Lee", "pool": "not empty, and before any GTH", "chances": 328, "casts": 327 },
+      { "mobs": "Ian Warr, Peter Lee and Ris Lee", "pool": "not empty, and before any GTH", "chances": 329, "casts": 328 },
       { "mobs": "Ian Warr and Peter Lee", "pool": "not empty yet", "chances": 5, "casts": 2 },
       { "mobs": "Ian Warr and Peter Lee", "pool": "emptied, an Accumulator in the last 10 seconds", "chances": 31, "casts": 8 },
       { "mobs": "Ian Warr and Peter Lee", "pool": "emptied, the last one 10 to 20 seconds ago", "chances": 9, "casts": 5 },

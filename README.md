@@ -297,7 +297,7 @@ Written by hand from the fights' results. Set `updated` when it changes.
   than was seen, by the add damage they had lost since.
 - `procTests`: procs landed on tanks of different Nano Resist. `listed` is how many Spiritual Disharmonies the attacks'
   listed chances give for that many hits, by how many each attack landed, and `checked` how many of those a Nano Resist
-  check would let land by the nano land chance formula, at full defensive and a Matter Creation of 21,000.
+  check would let land by the nano land chance formula, at full defensive and a Matter Creation of 10,350.
 - `warrTests`: Ian Warr's proc and area nanos on tanks of different Nano Resist (null where it wasn't noted). `checks` is the
   percent of the target's Nano Resist the nano is against.
 - `nanoPoolTests`: what draining a merc's nano does. `emptied`: how many Accumulator procs, and how much nano, it took to empty

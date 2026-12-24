@@ -21,7 +21,6 @@
   // The linear formula, the one in common use: AR / (√2 · Def) + slider / 500, held to 0..1.
   const linearFormula = (ratio, slider) => clamp(ratio / Math.SQRT2 + slider / 500);
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const nf = n => Math.round(n).toLocaleString('en');
   const pc = v => `${(Math.round(v * 1000 + 1e-6) / 10).toFixed(1)}%`;
   const points = d => { const r = Math.round(d * 10) / 10; return r === 0 ? '0.0' : `${r > 0 ? '+' : '−'}${Math.abs(r).toFixed(1)}`; };
@@ -82,10 +81,6 @@
     buildCalculator();
     buildTables();
     $('counts').textContent = `${nf(results.length)} results from ${nf(results.reduce((a, r) => a + r.swings, 0))} swings.`;
-    if (data.updated) {
-      const d = data.updated;
-      $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;
-    }
     const plot = $('plot');
     plot.setAttribute('aria-valuemin', 0); plot.setAttribute('aria-valuemax', xMax);
     plot.onkeydown = onKey;

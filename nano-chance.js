@@ -23,7 +23,6 @@
   const hitFormula = (ratio, slider) => 0.5 + (ratio - 1) / (1 + Math.abs(ratio - 1)) + (Math.min(slider, 100) + 100) / 500;
   const formula = (ratio, slider) => clamp(hitFormula(ratio, slider) + FLAT);
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const nf = n => Math.round(n).toLocaleString('en');
   const pc = v => `${(Math.round(v * 1000 + 1e-6) / 10).toFixed(1)}%`;
   const signed = (d, digits = 1) => { const f = 10 ** digits, r = Math.round(d * f) / f; return r === 0 ? (0).toFixed(digits) : `${r > 0 ? '+' : '−'}${Math.abs(r).toFixed(digits)}`; };
@@ -89,10 +88,6 @@
     buildTables();
     showFit();
     $('counts').textContent = `${nf(results.length)} results from ${nf(results.reduce((a, r) => a + r.casts, 0))} casts.`;
-    if (data.updated) {
-      const d = data.updated;
-      $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;
-    }
     const plot = $('plot');
     plot.setAttribute('aria-valuemin', 0); plot.setAttribute('aria-valuemax', xMax);
     plot.onkeydown = onKey;

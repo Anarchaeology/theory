@@ -221,6 +221,24 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .tbl .gap { color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }
 .tbl .none { color: var(--muted); }
 .unmeasured { color: var(--muted); font-size: 0.9rem; max-width: 80ch; }
+/* A mob's dossier: a card that opens on its name, with its stats in lists side by side, then its tables. */
+.dossiers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.dossier { scroll-margin-top: 0.8rem; }
+.dossier h2 { font-size: 1.5rem; display: inline-flex; vertical-align: middle; align-items: center; gap: 0.75rem; margin-left: 0.3rem; }
+/* The darkest icons (the black dress) need an edge to show on the dark theme. */
+@media not (prefers-color-scheme: light) { .dossier h2 img { filter: drop-shadow(0 0 1px var(--muted)) drop-shadow(0 0 1px var(--muted)); } }
+.dossier > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding: 1.1rem; }
+.dossier h3 { font-size: 1rem; margin-top: 0.5rem; }
+.dossier .scroll { border: 1px solid var(--line); border-radius: 3px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1rem 2.4rem; }
+.stats h3 { font: 500 0.75rem var(--mono); letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.2rem; }
+.stats dl { margin: 0; }
+.stats dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.22rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.stats dl > div:last-child { border-bottom: 0; }
+.stats dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+/* A column in words: read from the left, and wrapped. */
+.tbl th.text, .tbl td.text { text-align: left; }
+.tbl td.text { font-family: var(--body); white-space: normal; min-width: 7rem; }
 /* A table of many columns, closer together. */
 .tbl.many th, .tbl.many td { padding-inline: 0.55rem; }
 /* A table whose last column is words: that column reads from the left and wraps. */

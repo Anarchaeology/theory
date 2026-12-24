@@ -7,7 +7,7 @@ Plain static files, no build step.
 
 | File | What it is |
 |---|---|
-| `index.html`, `index.js` | the section's front page: one row per page, and in its footer the latest "updated" date among their data files. A new page needs its row here and its lines in `llms.txt` |
+| `index.html` | the section's front page: one row per page, and the section's one footer. A new page needs its row here and its lines in `llms.txt` |
 | `ar-multiplier.html`, `ar-multiplier.js` | "Attack rating and damage": every measured profession's damage multiplier against AR on one chart, with the old number's straight line for each |
 | `data/ar-multiplier.json` | the one data file behind that page |
 | `img/prof/<id>.png` | the game's profession icons, all 14, by the data file's `id`: each measured curve ends in its own |
@@ -21,9 +21,12 @@ Plain static files, no build step.
 | `data/mob-bar.json` | the one data file behind that page |
 | `mob-damage.html`, `mob-damage.js` | "Mob weapon damage": the boost to a mob's AR, worked back from each hit, against the mob's level over the level on top of its hate list, on the formula's line for each count on the list; every step of a hit, and a calculator for the boost |
 | `data/mob-damage.json` | the one data file behind that page |
+| `mercs.html`, `mercs.js` | "The Mercenaries": a card each for Ian Warr, Peter Lee, Ris Lee, Patricia Johnson and Nelly Johnson: their stats, attacks, buffs, heals and procs, with what's assumed marked |
+| `data/mercs.json` | the one data file behind that page |
+| `img/mercs/<id>.png` | the icon beside each merc's name, by the data file's `id`: an item of theirs (Blood Bat 165130, Heavy Notum Tank Armor 165213, Fancy Stethoscopic Glasses 165177, Pain of Patricia 168675, Nelly Johnsons Little Black Dress 165214) |
 | `llms.txt` | for AI agents: the pages and the data files, and that the results are in the data files rather than the pages' text (served at `/theory/llms.txt`); every page's head links it |
 | `theory.css` | the look, shared by every page here (the site's colors and typefaces) |
-| `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs`, `tools/ExportMobBar.cs`, `tools/ExportMobDamage.cs` | write the six data files from a theorycrafter checkout |
+| `tools/ExportArMultiplier.cs`, `tools/ExportHitChance.cs`, `tools/ExportCrit.cs`, `tools/ExportNanoChance.cs`, `tools/ExportMobBar.cs`, `tools/ExportMobDamage.cs` | write the data files from a theorycrafter checkout, all but `data/mercs.json` |
 
 To look at the pages on your own PC, serve this folder with any static web server (the chart page loads its data
 file, which a page opened straight from disk can't do):
@@ -37,7 +40,7 @@ work when the whole site is served together; the icon comes from the live site.
 
 ## The data files
 
-All six are written by a tool and never edited by hand.
+All but the last are written by a tool and never edited by hand. `data/mercs.json` is written by hand.
 
 ### `data/ar-multiplier.json`
 
@@ -238,6 +241,69 @@ one past the chart's edges; the table has them all.
 
 More hits are a change to this file only. The page's steps are written in `mob-damage.html`, and again in
 `mob-damage.js` (`rule`, `sizeAt`).
+
+### `data/mercs.json`
+
+Written by hand from the fights' results. Set `updated` when it changes.
+
+```
+{
+  "updated": "2026-12-24",
+  "mercs": [
+    {
+      "id": "ian-warr", "name": "Ian Warr", "level": 300, "health": 4668172,
+      "inits": { "melee": 2610, ... }, "skills": { "martialArts": 1738, "oneHandBlunt": 2400 }, "swingsPerMinute": 50,
+      "evadeClsC": 2000, ..., "ac": { "melee": 10720, ... }, "assumed": ["nanoResist", "resists"],
+      "attacks": [...], "buffs": [...], "procs": [...], "area": [...], "crits": [...], "landed": [...], "shots": [...],
+      "acCrits": [...]
+    },
+    ...
+  ],
+  "procTests": [...],
+  "warrTests": { "proc": [...], "area": [...] },
+  "nanoPoolTests": { "emptied": [...], "refill": [...], "chances": [...] },
+  "evadeTests": [...]
+}
+```
+
+- One entry per merc. Its `id` is its card's in `mercs.html`, which holds the words around its tables; `mercs.js` fills the
+  rest in. The cards start open and can be closed; a link to `mercs.html#<id>` goes to that one, and opens it.
+- `health` and `ac` are with what the merc wears, as a player meets them.
+- `assumed` names the stats that weren't measured on that merc, which the page stars; `ac` there means every AC, and
+  `ac.projectile` that one. `skills` are before the boost, and `oneHandBlunt` is an estimate. `swingsPerMinute` is
+  worked out from the attacks, inits and agg/def bar, not counted.
+- `attacks`: the damage range at QL 300, before AR, and the chance of a proc on a landed hit. `aoid` is its QL 400 item's,
+  which the page links at the merc's level, or that of the weapon it holds, which has an `mbs`. `speedAssumed` stars its
+  `attack` and `recharge`. `instead` is a weapon it holds in some fights in place of the one before it,
+  with the merc's `health` and `meleeInit` when it does; the page shows those with the weapon before it.
+- `buffs`: how many of the `chances` to cast each took, and the percent of the time it was `up`, above and below 90% of the
+  merc's health, leaving out the time Accumulator procs or GTH kept its nano empty. The page shows the ones below.
+- `area`: the nanos that land on everyone within `meters`.
+- `resists`: percents, added up from what the items behind its attacks list. `holds` is stuns, roots, snares and charms, and
+  `drains` is Deprive and Ransack.
+- `heal` (the Johnsons): what it heals, and for each of the `fights`, how many `attackers` she had, how many times she healed
+  herself (`casts`) and the `minutes` she was `below` that percent of her health, up to any GTH.
+- `crits`: one entry per size of crit, with what made it and how many `times` it was seen. `landed`: swings at a tank whose
+  Evade-ClsC and AAD come to `def`, or null where that wasn't noted (the kicks and punches beside a Blood Bat show it).
+  `shots`: a player's swings and shots at the merc, by the `evade` they check and whether Zen Master was up. The page shows
+  none of the three, only how close the crits are to the formula (`critOf` in `mercs.js`).
+- `nukes` (Peter Lee): nukes cast on him, the percent of his Nano Resist each `checks`, the caster's Matter Creation (`skill`)
+  and whether Zen Master was up. Left out: casts within 2 seconds of it starting or ending, and one resisted 5 seconds before
+  it landed, since it seems to count from the start of its 5 second cast.
+- `acCrits`: the crits behind each AC: its size on the merc (`crit`) and on the Punching Bag (`bagCrit`), what an Abolish nano
+  had `drained`, and what the merc's absorb took off (`absorbed`). The AC is 750 + `drained` + 10 × (`bagCrit` − `crit` −
+  `absorbed`), to the nearest of the four sizes the mercs' ACs come in. The pistols' `bagCrit`, fire and projectile, is less
+  than was seen, by the add damage they had lost since.
+- `procTests`: procs landed on tanks of different Nano Resist. `listed` is how many Spiritual Disharmonies the attacks'
+  listed chances give for that many hits, by how many each attack landed, and `checked` how many of those a Nano Resist
+  check would let land by the nano land chance formula, at full defensive and Ian Warr's Matter Creation, 10,350.
+- `warrTests`: Ian Warr's proc and area nanos on tanks of different Nano Resist (null where it wasn't noted). `checks` is the
+  percent of the target's Nano Resist the nano is against.
+- `nanoPoolTests`: what draining a merc's nano does. `emptied`: how many Accumulator procs, and how much nano, it took to empty
+  a full pool. `refill`: once it was empty, how many of the next procs `drained` some, by the time since the one before.
+  `chances`: how many of its chances to cast it took below 90% health, by the state of the `pool`. Ian Warr's (once) and Patricia
+  Johnson's were emptied by GTH. Two of the three not taken with no Accumulator yet came right after a GTH.
+- `evadeTests`: what each merc's `shots` give for each evade and for all three as one number, with the 95% range.
 
 ## Chart colors
 

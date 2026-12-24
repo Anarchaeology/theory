@@ -9,7 +9,6 @@
   // on; one theory.css doesn't know draws in gray.
   const colorOf = p => `var(--p-${p.id}, var(--muted))`;
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const nf = n => Math.round(n).toLocaleString('en');
   // Three decimals, with an exact half rounded up (3.9875 is 3.988, though the binary number sits just under it).
   const f3 = v => (Math.round(v * 1000 + 1e-6) / 1000).toFixed(3);
@@ -111,10 +110,6 @@
     buildControls();
     buildCompare();
     buildTables();
-    if (data.updated) {
-      const d = data.updated;
-      $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;
-    }
     draw();
     showTip();
     new ResizeObserver(() => { draw(); showTip(); }).observe($('plot'));

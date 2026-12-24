@@ -43,7 +43,6 @@
   const LO = -30, HI = 50;
   const within = g => Math.max(LO, Math.min(HI, g));
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const nf = n => Math.round(n).toLocaleString('en');
   const signed = d => (d === 0 ? '0' : `${d > 0 ? '+' : '−'}${Math.abs(d)}`);
   const el = (name, attrs = {}, text) => {
@@ -94,10 +93,6 @@
     $('fit').textContent = first
       ? `There are ${nf(hits.length)} hits here. ${nf(first)} of them ${first === 1 ? 'is' : 'are'} from a fight's first moments, when the boost isn't the formula's yet, so ${first === 1 ? "it doesn't" : "they don't"} check it; the table of every hit marks ${first === 1 ? 'it' : 'them'} "early". Of the other ${nf(checks.length)}, ${nf(close)} are within 2 damage of the formula.`
       : `Of the ${nf(hits.length)} hits here, ${nf(close)} are within 2 damage of the formula.`;
-    if (data.updated) {
-      const d = data.updated;
-      $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;
-    }
     const plot = $('plot');
     plot.setAttribute('aria-valuemin', LO); plot.setAttribute('aria-valuemax', HI);
     plot.onkeydown = onKey;

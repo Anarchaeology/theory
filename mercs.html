@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mercenaries - Anarchaeology</title>
+<meta name="description" content="The mercenaries in Anarchy Online: Ian Warr, Peter Lee, Ris Lee, Patricia Johnson and Nelly Johnson. Their health, inits, skills, attacks, buffs, procs and defenses, measured in game.">
+<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://anarchaeology.github.io/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anarchaeology / Theory">
+<meta property="og:title" content="The Mercenaries">
+<meta property="og:description" content="The mercenaries in Anarchy Online: Ian Warr, Peter Lee, Ris Lee, Patricia Johnson and Nelly Johnson. Their health, inits, skills, attacks, buffs, procs and defenses, measured in game.">
+<meta property="og:image" content="https://anarchaeology.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c46a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="theory.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents: where the data is">
+</head>
+<body>
+<header class="top">
+  <div class="wrap masthead">
+    <a class="mark" href="/" aria-label="Anarchaeology, the front page"><img src="/logo.png" alt="" width="64" height="64"></a>
+    <h1><span class="trail"><a href="/">Anarchaeology</a> <span class="sep">/</span> <a href="./">Theory</a>&nbsp;<span class="sep">/</span></span> <span class="page">The Mercenaries</span></h1>
+    <p class="lede">A dossier compiled from in-game measurements.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="prose" id="failed" hidden></p>
+
+  <div class="dossiers">
+    <details open class="card dossier" id="ian-warr">
+      <summary><h2><img src="img/mercs/ian-warr.png" alt="" title="Blood Bat" width="48" height="48">Ian Warr</h2></summary>
+      <div>
+        <div class="stats" data-part="stats"></div>
+        <h3>Buffs on himself</h3>
+        <div class="scroll" data-part="buffs"></div>
+        <p class="prose">Cast chance and uptime are for below 90% health, where he casts every chance he gets, about every 20.5 seconds. When above 90% health, he casts about half as frequently. All three buffs can be up at once.</p>
+        <h3>Attacks</h3>
+        <div class="scroll" data-part="attacks"></div>
+        <h3>Procs on his target</h3>
+        <div class="scroll" data-part="procs"></div>
+        <h3>Area nanos</h3>
+        <div class="scroll" data-part="area"></div>
+        <p class="prose">His damage buffs raise the damage of his proc and of these. The target's reflect cuts it, but the target's AC does nothing. Around 2,000 Nano Resist barely helps against <a href="#procs-land">the procs</a> or <a href="#area-nanos">the area nanos</a>. With around 22,000, the procs landed about 40% less often, and about 80% of the area nanos missed.</p>
+      </div>
+    </details>
+    <details open class="card dossier" id="peter-lee">
+      <summary><h2><img src="img/mercs/peter-lee.png" alt="" title="Heavy Notum Tank Armor" width="48" height="48">Peter Lee</h2></summary>
+      <div>
+        <div class="stats" data-part="stats"></div>
+        <h3>Buffs on himself</h3>
+        <div class="scroll" data-part="buffs"></div>
+        <p class="prose">Cast chance and uptime are for below 90% health, where he casts nearly every chance he gets, about every 20.5 seconds. When above 90% health, he casts about half as frequently. Both buffs can be up at once.</p>
+        <h3>Attacks</h3>
+        <div class="scroll" data-part="attacks"></div>
+        <h3>Procs on his target</h3>
+        <div class="scroll" data-part="procs"></div>
+        <p class="prose">Around 2,000 Nano Resist <a href="#procs-land">barely helps</a> against them. With around 22,000, they landed about 40% less often. Fists of Uncertainty raises Spiritual Disharmony's damage, but not Spiritual Corruption's ticks. The target's reflect cuts both, but the target's AC does nothing.</p>
+      </div>
+    </details>
+    <details open class="card dossier" id="ris-lee">
+      <summary><h2><img src="img/mercs/ris-lee.png" alt="" title="Fancy Stethoscopic Glasses" width="48" height="48">Ris Lee</h2></summary>
+      <div>
+        <div class="stats" data-part="stats"></div>
+        <h3>Buffs on himself</h3>
+        <div class="scroll" data-part="buffs"></div>
+        <p class="prose">Cast chance and uptime are for below 90% health, where he casts every chance he gets, about every 20.5 seconds. When above 90% health, he casts about half as frequently. Both buffs can be up at once.</p>
+        <h3>Attacks</h3>
+        <div class="scroll" data-part="attacks"></div>
+        <h3>Procs on his target</h3>
+        <div class="scroll" data-part="procs"></div>
+        <p class="prose">They work as Peter Lee's do, and around 2,000 Nano Resist <a href="#procs-land">barely helps</a> against them.</p>
+      </div>
+    </details>
+    <details open class="card dossier" id="patricia-johnson">
+      <summary><h2><img src="img/mercs/patricia-johnson.png" alt="" title="Pain of Patricia" width="48" height="48">Patricia Johnson</h2></summary>
+      <div>
+        <div class="stats" data-part="stats"></div>
+        <h3>Heal</h3>
+        <p class="prose"><a href="https://auno.org/ao/db.php?id=168668">Death's Betrayer</a> heals 75,000 health. It lists a 10 second cast and costs 1 nano, and GTH didn't stop her casting it.</p>
+        <p class="prose">She only casts it on someone below 90% health: herself, or another mob who fights near her. She gets a chance about every 10 seconds. With one attacker she took about half of them, or about 210,000 health a minute. With several attackers she took about a quarter, or about 105,000.</p>
+        <h3>Attack</h3>
+        <div class="scroll" data-part="attacks"></div>
+      </div>
+    </details>
+    <details open class="card dossier" id="nelly-johnson">
+      <summary><h2><img src="img/mercs/nelly-johnson.png" alt="" title="Nelly Johnsons Little Black Dress" width="48" height="48">Nelly Johnson</h2></summary>
+      <div>
+        <div class="stats" data-part="stats"></div>
+        <h3>Heal</h3>
+        <p class="prose"><a href="https://auno.org/ao/db.php?id=168668">Death's Betrayer</a> heals 75,000 health. It works as Patricia's does.</p>
+        <h3>Attack</h3>
+        <div class="scroll" data-part="attacks"></div>
+      </div>
+    </details>
+  </div>
+
+  <section>
+    <h2>About these numbers</h2>
+    <p class="prose" id="assumed"><b>The asterisks.</b> A figure with an asterisk is assumed, not measured on that merc. Nano Resist was only measured on Peter Lee, so the others are given his. Their innate resistances add up the contributions from their equipped items, like Ian Warr's <a href="https://auno.org/ao/db.php?id=205471">kick</a>, which gives 10% resistance to init debuffs.</p>
+    <p class="prose"><b>Damage and AR.</b> Base damage is each attack's own range at level 300, before AR, with its crit bonus in brackets. Every attack here checks Evade-ClsC. AR is the skill with the mob's <a href="mob-damage.html">boost</a>. A level 300's <a href="mob-bar.html">agg/def bar</a> is at 150 against any player, so its AR always has the most a mob gets, 18%. A crit is always the same size, so it shows the AR behind it, and Martial Arts comes from that. <span id="crit-fit"></span> 1h Blunt can't be read that way, since the MBS of the Blood Bat and Blood Mace stops AR from raising their damage. It comes from how often they landed, by the <a href="hit-chance.html">hit chance</a> formula, which puts it between about 2,280 and 2,500. Ian Warr had the bat in two fights and the mace in one.</p>
+    <p class="prose"><b>Swings per minute.</b> Worked out, not counted. Their inits and agg/def bar bring every attack and recharge down to the 1 second minimum, and a merc's attacks take turns, with one recharge a round. So five attacks make 50 swings per minute, and one makes 30. Between casts, about 49 and 29 were seen.</p>
+    <p class="prose"><b>Draining their nano.</b> Their buffs and heals cost only 1 nano each, so it takes an empty nano pool to stop one. <a href="https://auno.org/ao/db.php?id=269842">GTH</a> empties it at once. <a href="https://auno.org/ao/db.php?id=210950">Accumulator</a> procs empty it slowly: Ian Warr's and Peter Lee's each took 37, about 18,700 nano. An empty pool has some nano again within about 25 seconds, unless Accumulators keep landing. With the pool empty and one in the last 10 seconds, Ian Warr and Peter Lee took only 8 of 31 chances to buff below 90% health, and Patricia Johnson none of 12 to heal. The figures for their buffs and heals are from before their nano was emptied.</p>
+    <p class="prose"><b>Health and inits.</b> Read from the game's network packets, where every mob sends them. Ian Warr's are with the Blood Bat in hand. With the Blood Mace, his Max Health is 35 lower and his Melee Init. is 13 higher.</p>
+    <p class="prose"><b>ACs.</b> A crit always lands at the top of its weapon's range, less a tenth of the target's AC, so the same crit is always the same size. Each AC comes from how much smaller a crit was on the merc than on the Punching Bag, which has an AC of 750. Where the AC was too high to read, an Abolish nano like <a href="https://auno.org/ao/db.php?id=226722">Abolish Bismuth</a> brought it down first, and what it took off is added back. Each is from at least two crits, and good to within about 10.</p>
+    <p class="prose"><b>Evades.</b> These come from how often our attacks landed, by the <a href="hit-chance.html">hit chance</a> formula: a sword that checks Evade-ClsC, a pistol that checks Dodge-Rng and one that checks Duck-Exp. On each merc, one number fits all three: about 2,000 for Ian Warr and the Johnsons, and about 2,200 for the Lees. Swings at the Lees are split by whether Zen Master was up. The 95% range is in brackets.</p>
+    <div class="card scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th class="text">Merc</th>
+            <th>Evade-ClsC</th>
+            <th>Dodge-Rng</th>
+            <th>Duck-Exp</th>
+            <th>As one number</th>
+          </tr>
+        </thead>
+        <tbody id="evade-tests"></tbody>
+      </table>
+    </div>
+    <p class="prose"><b>Peter Lee's Nano Resist.</b> This comes from how often nukes landed on him, by the <a href="nano-chance.html">nano land chance</a> formula: 1,775, between 1,715 and 1,910.</p>
+    <p class="prose" id="procs-land"><b>Procs against Nano Resist.</b> Every one of these procs lists a Nano Resist check. With about 22,040 Nano Resist, the Lees' and Ian Warr's landed 44 times, where the listed chances give about 71. On the tanks with less, it was 127 of about 141. The table is for the Lees. The expected columns are how many Spiritual Disharmonies the attacks' listed chances give for that many hits, without a check and with one, for a <a href="#matter-creation">Matter Creation</a> of 21,000.</p>
+    <div class="card scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Tank's Nano Resist</th>
+            <th>Hits landed</th>
+            <th>Spiritual Disharmony</th>
+            <th>Expected without a check</th>
+            <th>Expected with a check</th>
+            <th>Spiritual Stun</th>
+            <th>Spiritual Malaise</th>
+            <th>Spiritual Corruption</th>
+          </tr>
+        </thead>
+        <tbody id="proc-tests"></tbody>
+      </table>
+    </div>
+    <p class="prose">The last tank's perks made them immune to stuns and init debuffs, so those fights say nothing about those two. Ian Warr's proc landed 25 times in 407 kicks and punches on tanks with less, and 16 times in 361 on a tank with 22,041. Its listed 8% gives about 33 and 29. With the same check, about 14 of those 29 would have landed.</p>
+    <p class="prose" id="area-nanos"><b>Ian Warr's area nanos.</b> Warr's Destruction came 62 times in a row, 31 seconds apart. Warr Cry came every 47 seconds, 39 of 41 times, and no one it landed on swung in the next 4 seconds. All four area nanos list a Nano Resist check, and it actually gets checked. One character was hit by all 15 with a Nano Resist of 2,044, but by only 16 of 87 with about 22,040. That leaves out Warr Cry, since they were immune to stuns. On a tank with 2,337, Warr's Destruction landed all 31 times and Warr Cry 19 of 21.</p>
+    <p class="prose" id="matter-creation"><b>Their Matter Creation.</b> Probably about 10,000 or more. That's by the <a href="nano-chance.html">nano land chance</a> formula, taking the Lees' to be the same as Ian Warr's. If his area nanos are checked once and the procs aren't checked at all, it's about 10,350, between 5,800 and 14,750, but then more procs should have landed with 22,040 Nano Resist. If the area nanos are checked twice, once for the area and once for the damage, and the procs once, it's about 21,000, between 19,100 and 23,250. That fits better, but it hasn't been tested on its own.</p>
+    <p class="prose"><b>Less sure.</b> Spiritual Stun lists a 100% chance but was missing 4 times of 102, and Spiritual Corruption lists 40% but landed 65 times of 130. Neither is explained. Devastation of Warr's area landed 8 times of 28 with 22,041 Nano Resist, about twice what a Matter Creation of 21,000 gives.</p>
+    <p class="prose"><b>The tests.</b> About five hours of fights with level 220 characters. The counts are from tanks without absorb shields, since a hit that a shield soaks whole isn't in the game's traffic. Three sets are left out: Ian Warr's swings while Challenger of Warr was up, Ris Lee's after others debuffed him, and 173 of the Lees' crits on tanks whose AC wasn't noted. All but 4 of those came in pairs of sizes, LeeAtk4's and the others', and at 2,050 AR one AC fits both sizes of a pair.</p>
+    <p class="prose"><b>The data.</b> The figures on this page are in one file, with an entry for each merc: <a href="data/mercs.json">mercs.json</a>. The crits, swings, shots and nukes behind them are in it too.</p>
+  </section>
+</main>
+
+<script src="mercs.js" defer></script>
+</body>
+</html>

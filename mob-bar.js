@@ -20,7 +20,6 @@
   const LO = -30, HI = 50;
   const within = g => Math.max(LO, Math.min(HI, g));
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const nf = n => Math.round(n).toLocaleString('en');
   const signed = d => (d === 0 ? '0' : `${d > 0 ? '+' : '−'}${Math.abs(d)}`);
   const el = (name, attrs = {}, text) => {
@@ -80,10 +79,6 @@
     $('nobody').textContent = nobody.length
       ? `Of the bars here, ${nf(nobody.length)} were sent so: ${[...new Set(nobody.map(r => r.bar))].sort((a, b) => a - b).join(', ')}.`
       : '';
-    if (data.updated) {
-      const d = data.updated;
-      $('updated').textContent = `Updated ${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}.`;
-    }
     const plot = $('plot');
     plot.setAttribute('aria-valuemin', LO); plot.setAttribute('aria-valuemax', HI);
     plot.onkeydown = onKey;

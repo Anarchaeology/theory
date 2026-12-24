@@ -1,7 +1,8 @@
 # Anarchaeology Theory
 
 > How Anarchy Online's combat numbers work, measured in game: hit chance, nano land chance, the damage multiplier from
-> attack rating for each profession, crit chance, a mob's agg/def bar, and a mob's weapon damage.
+> attack rating for each profession, crit chance, a mob's agg/def bar, and a mob's weapon damage. Also what the
+> level 300 mercs fight with.
 
 Each page states its formulas in plain text under "About these numbers" and links the one data file behind it. The
 charts, tables and calculators are built by each page's script, so a reader that doesn't run scripts sees the formulas
@@ -17,6 +18,7 @@ runs from -100 at full defensive to 100 at full aggressive. Agg/def past 100 (a 
 - [Crit chance](https://anarchaeology.github.io/theory/crit.html): how often a landed hit crits, by Critical Increase and by how far the hit formula runs past 100%, with the measured formula
 - [Mob agg/def bar](https://anarchaeology.github.io/theory/mob-bar.html): the agg/def bar value a mob fights at, set by how many targets are on its hate list and its level relative to whichever target is on top, with the measured rule
 - [Mob weapon damage](https://anarchaeology.github.io/theory/mob-damage.html): how hard a mob hits, step by step under "How a hit is worked out": the boost to its AR from its hate list and its level against its target's, its hit chance, the AR scaling cap, its attack's damage, the target's AC, damage buffs and debuffs, glancing hits, the damage cap, reflect, absorb shields and damage to nano or pet
+- [The Mercenaries](https://anarchaeology.github.io/theory/mercs.html): a dossier each on Ian Warr, Peter Lee, Ris Lee, Patricia Johnson and Nelly Johnson (level 300): health, inits, skills, attacks, buffs, heals, procs, area nanos, resists, evades, Nano Resist and ACs, and which of those are assumed
 
 ## Data
 
@@ -26,6 +28,7 @@ runs from -100 at full defensive to 100 at full aggressive. Agg/def past 100 (a 
 - [Crit chance results](https://anarchaeology.github.io/theory/data/crit.json): one entry per result: AR, defense, the defender's slider (`slider`), the attacker's Critical Increase, hits landed and how many of those crit (JSON)
 - [Mob agg/def bars](https://anarchaeology.github.io/theory/data/mob-bar.json): each test's setup in a line, and one entry per bar a mob sent: its test, the mob and its level, those on its hate list by level (players or not), how many counted, the level on top (`onTop`, null for nobody) and the bar (JSON)
 - [Mob weapon hits](https://anarchaeology.github.io/theory/data/mob-damage.json): one entry per hit: the mob, its level, weapon skill (a best guess that fits the boost pattern, checked by measurement for twelve of the mobs; null for a hit at an AR scaling cap) and its attack's own damage, how many targets were on its hate list, the level on top (`onTop`), the target's AC and reflect, the boost and AR by the formula, and the damage seen and by the formula (a hit marked `early`, from a fight's first moments, has the boost it showed and no damage by the formula, and doesn't check it) (JSON)
+- [The Mercenaries](https://anarchaeology.github.io/theory/data/mercs.json): one entry per merc: its stats, those not measured on it named in `assumed` (skills are before the 18% boost a level 300 always has); its attacks (damage at QL 300, before AR), buffs (above and below 90% health), heal, procs and area nanos; and its crits, swings landed, shots landed on it and the crits behind its ACs. Then the Lees' procs against Nano Resist, and each merc's evades with their 95% ranges (JSON)
 
 ## Optional
 

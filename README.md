@@ -277,7 +277,7 @@ Written by hand from the fights' results. Set `updated` when it changes.
   `attack` and `recharge`. `instead` is a weapon it holds in some fights in place of the one before it,
   with the merc's `health` and `meleeInit` when it does; the page shows those with the weapon before it.
 - `buffs`: how many of the `chances` to cast each took, and the percent of the time it was `up`, above and below 90% of the
-  merc's health, leaving out the time Accumulator procs or GTH kept its nano empty. The page shows the ones below.
+  merc's health, from before its nano was emptied. The page shows the ones below.
 - `area`: the nanos that land on everyone within `meters`.
 - `resists`: percents, added up from what the items behind its attacks list. `holds` is stuns, roots, snares and charms, and
   `drains` is Deprive and Ransack.
@@ -285,8 +285,9 @@ Written by hand from the fights' results. Set `updated` when it changes.
   herself (`casts`) and the `minutes` she was `below` that percent of her health, up to any GTH.
 - `crits`: one entry per size of crit, with what made it and how many `times` it was seen. `landed`: swings at a tank whose
   Evade-ClsC and AAD come to `def`, or null where that wasn't noted (the kicks and punches beside a Blood Bat show it).
-  `shots`: a player's swings and shots at the merc, by the `evade` they check and whether Zen Master was up. The page shows
-  none of the three, only how close the crits are to the formula (`critOf` in `mercs.js`).
+  `shots`: a player's swings and shots at the merc, by the `evade` they check and whether Zen Master was up,
+  up to where the player's gear changed. The page shows none of the three, only how close the crits are to the formula
+  (`critOf` in `mercs.js`).
 - `nukes` (Peter Lee): nukes cast on him, the percent of his Nano Resist each `checks`, the caster's Matter Creation (`skill`)
   and whether Zen Master was up. Left out: casts within 2 seconds of it starting or ending, and one resisted 5 seconds before
   it landed, since it seems to count from the start of its 5 second cast.
@@ -296,13 +297,13 @@ Written by hand from the fights' results. Set `updated` when it changes.
   than was seen, by the add damage they had lost since.
 - `procTests`: procs landed on tanks of different Nano Resist. `listed` is how many Spiritual Disharmonies the attacks'
   listed chances give for that many hits, by how many each attack landed, and `checked` how many of those a Nano Resist
-  check would let land by the nano land chance formula, at full defensive and Ian Warr's Matter Creation, 10,350.
+  check would let land by the nano land chance formula, at full defensive and a Matter Creation of 21,000.
 - `warrTests`: Ian Warr's proc and area nanos on tanks of different Nano Resist (null where it wasn't noted). `checks` is the
   percent of the target's Nano Resist the nano is against.
 - `nanoPoolTests`: what draining a merc's nano does. `emptied`: how many Accumulator procs, and how much nano, it took to empty
   a full pool. `refill`: once it was empty, how many of the next procs `drained` some, by the time since the one before.
   `chances`: how many of its chances to cast it took below 90% health, by the state of the `pool`. Ian Warr's (once) and Patricia
-  Johnson's were emptied by GTH. Two of the three not taken with no Accumulator yet came right after a GTH.
+  Johnson's were emptied by GTH.
 - `evadeTests`: what each merc's `shots` give for each evade and for all three as one number, with the 95% range.
 
 ## Chart colors

@@ -61,19 +61,19 @@
         { "attack": "Blood Bat", "skill": 2400, "def": null, "slider": -100, "swings": 123, "landed": 110 }
       ],
       "shots": [
-        { "evade": "Evade-ClsC", "ar": 2009, "zenMaster": false, "shots": 143, "landed": 132 },
-        { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": false, "shots": 148, "landed": 144 },
-        { "evade": "Duck-Exp", "ar": 2175, "zenMaster": false, "shots": 151, "landed": 149 }
+        { "evade": "Evade-ClsC", "ar": 2009, "zenMaster": false, "shots": 157, "landed": 146 },
+        { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": false, "shots": 157, "landed": 153 },
+        { "evade": "Duck-Exp", "ar": 2175, "zenMaster": false, "shots": 160, "landed": 158 }
       ],
       "acCrits": [
         { "type": "melee", "bagCrit": 3534, "drained": 8000, "crit": 3338, "times": 5 },
-        { "type": "energy", "bagCrit": 2664, "drained": 3000, "crit": 2274, "times": 4 },
-        { "type": "projectile", "bagCrit": 1858, "drained": 18000, "crit": 1818, "times": 10 },
+        { "type": "energy", "bagCrit": 2664, "drained": 3000, "crit": 2274, "times": 8 },
+        { "type": "projectile", "bagCrit": 1858, "drained": 18000, "crit": 1818, "times": 14 },
         { "type": "radiation", "bagCrit": 3817, "drained": 3000, "crit": 2427, "absorbed": 1000, "times": 3 },
         { "type": "cold", "bagCrit": 2976, "drained": 18000, "crit": 2936, "times": 13 },
-        { "type": "fire", "bagCrit": 1938, "drained": 18000, "crit": 1896, "times": 14 },
+        { "type": "fire", "bagCrit": 1938, "drained": 18000, "crit": 1896, "times": 27 },
         { "type": "chemical", "bagCrit": 3837, "drained": 18000, "crit": 3797, "times": 2 },
-        { "type": "poison", "bagCrit": 4241, "drained": 18000, "crit": 4201, "times": 2 }
+        { "type": "poison", "bagCrit": 4241, "drained": 18000, "crit": 4201, "times": 3 }
       ]
     },
     {
@@ -99,8 +99,8 @@
         { "name": "LeeAtk5", "aoid": 205550, "min": 441, "max": 816, "critBonus": 8, "attack": 2.35, "recharge": 2.35, "type": "Melee", "skill": "Martial Arts", "procPercent": null }
       ],
       "buffs": [
-        { "name": "Zen Master", "aoid": 168891, "effect": "+2,100 AAD, +900 Nano Resist and +900 Deflect", "seconds": 29, "above90": { "casts": 28, "chances": 89, "up": 46 }, "below90": { "casts": 170, "chances": 194, "up": 91 } },
-        { "name": "Fists of Uncertainty", "aoid": 168889, "effect": "+190 damage of every type and +35% crit chance", "seconds": 29, "above90": { "casts": 15, "chances": 89, "up": 23 }, "below90": { "casts": 23, "chances": 194, "up": 16 } }
+        { "name": "Zen Master", "aoid": 168891, "effect": "+2,100 AAD, +900 Nano Resist and +900 Deflect", "seconds": 29, "above90": { "casts": 55, "chances": 146, "up": 50 }, "below90": { "casts": 188, "chances": 211, "up": 92 } },
+        { "name": "Fists of Uncertainty", "aoid": 168889, "effect": "+190 damage of every type and +35% crit chance", "seconds": 29, "above90": { "casts": 21, "chances": 146, "up": 19 }, "below90": { "casts": 22, "chances": 211, "up": 15 } }
       ],
       "procs": [
         { "name": "Spiritual Disharmony", "aoid": 168912, "when": "3, 5 or 10% of landed hits, by the attack", "effect": "1,100 melee damage, then rolls the three below" },
@@ -117,7 +117,8 @@
       "landed": [
         { "attack": "All five", "skill": 1738, "def": 1732, "slider": -100, "swings": 387, "landed": 267 },
         { "attack": "All five", "skill": 1738, "def": 2223, "slider": -100, "swings": 221, "landed": 95 },
-        { "attack": "All five", "skill": 1738, "def": 2438, "slider": -100, "swings": 4557, "landed": 1597 }
+        { "attack": "All five", "skill": 1738, "def": 2438, "slider": -100, "swings": 4557, "landed": 1597 },
+        { "attack": "All five", "skill": 1738, "def": null, "slider": -100, "swings": 751, "landed": 485 }
       ],
       "shots": [
         { "evade": "Evade-ClsC", "ar": 2009, "zenMaster": false, "shots": 91, "landed": 73 },
@@ -153,13 +154,13 @@
       ],
       "acCrits": [
         { "type": "melee", "bagCrit": 3534, "drained": 8000, "crit": 3338, "times": 2 },
-        { "type": "energy", "bagCrit": 2664, "drained": 8000, "crit": 2468, "times": 3 },
-        { "type": "projectile", "bagCrit": 1858, "drained": 8000, "crit": 1661, "times": 5 },
+        { "type": "energy", "bagCrit": 2664, "drained": 8000, "crit": 2468, "times": 32 },
+        { "type": "projectile", "bagCrit": 1858, "drained": 8000, "crit": 1661, "times": 19 },
         { "type": "radiation", "bagCrit": 3817, "drained": 8000, "crit": 3620, "times": 3 },
         { "type": "cold", "bagCrit": 2976, "drained": 8000, "crit": 2779, "times": 2 },
-        { "type": "fire", "bagCrit": 1938, "drained": 8000, "crit": 1739, "times": 5 },
+        { "type": "fire", "bagCrit": 1938, "drained": 8000, "crit": 1739, "times": 14 },
         { "type": "chemical", "bagCrit": 3837, "drained": 3000, "crit": 3447, "times": 3 },
-        { "type": "poison", "bagCrit": 4241, "drained": 3000, "crit": 3851, "times": 5 }
+        { "type": "poison", "bagCrit": 4241, "drained": 3000, "crit": 3851, "times": 10 }
       ]
     },
     {
@@ -185,8 +186,8 @@
         { "name": "LeeAtk5", "aoid": 205550, "min": 441, "max": 816, "critBonus": 8, "attack": 2.35, "recharge": 2.35, "type": "Melee", "skill": "Martial Arts", "procPercent": null }
       ],
       "buffs": [
-        { "name": "Zen Master", "aoid": 168891, "effect": "+2,100 AAD, +900 Nano Resist and +900 Deflect", "seconds": 29, "above90": { "casts": 17, "chances": 40, "up": 55 }, "below90": { "casts": 29, "chances": 32, "up": 93 } },
-        { "name": "Fists of Uncertainty", "aoid": 168889, "effect": "+190 damage of every type and +35% crit chance", "seconds": 29, "above90": { "casts": 3, "chances": 40, "up": 9 }, "below90": { "casts": 2, "chances": 32, "up": 11 } }
+        { "name": "Zen Master", "aoid": 168891, "effect": "+2,100 AAD, +900 Nano Resist and +900 Deflect", "seconds": 29, "above90": { "casts": 23, "chances": 62, "up": 49 }, "below90": { "casts": 59, "chances": 64, "up": 95 } },
+        { "name": "Fists of Uncertainty", "aoid": 168889, "effect": "+190 damage of every type and +35% crit chance", "seconds": 29, "above90": { "casts": 6, "chances": 62, "up": 13 }, "below90": { "casts": 5, "chances": 64, "up": 12 } }
       ],
       "procs": [
         { "name": "Spiritual Disharmony", "aoid": 168912, "when": "3, 5 or 10% of landed hits, by the attack", "effect": "1,100 melee damage, then rolls the three below" },
@@ -206,16 +207,16 @@
       ],
       "shots": [
         { "evade": "Evade-ClsC", "ar": 1889, "zenMaster": false, "shots": 114, "landed": 90 },
-        { "evade": "Evade-ClsC", "ar": 1889, "zenMaster": true, "shots": 138, "landed": 75 },
+        { "evade": "Evade-ClsC", "ar": 1889, "zenMaster": true, "shots": 144, "landed": 77 },
         { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": false, "shots": 97, "landed": 86 },
-        { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": true, "shots": 183, "landed": 111 },
+        { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": true, "shots": 243, "landed": 142 },
         { "evade": "Duck-Exp", "ar": 2175, "zenMaster": false, "shots": 99, "landed": 87 },
-        { "evade": "Duck-Exp", "ar": 2175, "zenMaster": true, "shots": 186, "landed": 103 }
+        { "evade": "Duck-Exp", "ar": 2175, "zenMaster": true, "shots": 243, "landed": 141 }
       ],
       "acCrits": [
         { "type": "melee", "bagCrit": 3534, "drained": 18000, "crit": 3494, "times": 9 },
-        { "type": "energy", "bagCrit": 2664, "drained": 18000, "crit": 2624, "times": 6 },
-        { "type": "projectile", "bagCrit": 1858, "drained": 18000, "crit": 1818, "times": 17 },
+        { "type": "energy", "bagCrit": 2664, "drained": 18000, "crit": 2624, "times": 16 },
+        { "type": "projectile", "bagCrit": 1858, "drained": 18000, "crit": 1818, "times": 46 },
         { "type": "radiation", "bagCrit": 3817, "drained": 3000, "crit": 3427, "times": 6 },
         { "type": "cold", "bagCrit": 2976, "drained": 18000, "crit": 2936, "times": 3 },
         { "type": "fire", "bagCrit": 1938, "drained": 3000, "crit": 1546, "times": 19 },
@@ -299,17 +300,17 @@
         { "attack": "OutBossJohnsonDoctors", "skill": 1565, "def": 2393, "slider": 100, "swings": 67, "landed": 44 }
       ],
       "shots": [
-        { "evade": "Evade-ClsC", "ar": 2009, "zenMaster": false, "shots": 136, "landed": 125 },
-        { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": false, "shots": 141, "landed": 136 },
-        { "evade": "Duck-Exp", "ar": 2175, "zenMaster": false, "shots": 142, "landed": 139 }
+        { "evade": "Evade-ClsC", "ar": 2009, "zenMaster": false, "shots": 167, "landed": 153 },
+        { "evade": "Dodge-Rng", "ar": 2175, "zenMaster": false, "shots": 164, "landed": 159 },
+        { "evade": "Duck-Exp", "ar": 2175, "zenMaster": false, "shots": 165, "landed": 161 }
       ],
       "acCrits": [
         { "type": "melee", "bagCrit": 3534, "drained": 12000, "crit": 3354, "times": 3 },
-        { "type": "energy", "bagCrit": 2664, "drained": 18000, "crit": 2624, "times": 5 },
-        { "type": "projectile", "bagCrit": 1858, "drained": 18000, "crit": 1818, "times": 18 },
+        { "type": "energy", "bagCrit": 2664, "drained": 18000, "crit": 2624, "times": 80 },
+        { "type": "projectile", "bagCrit": 1858, "drained": 18000, "crit": 1818, "times": 49 },
         { "type": "radiation", "bagCrit": 3817, "drained": 8000, "crit": 3620, "times": 2 },
         { "type": "cold", "bagCrit": 2976, "drained": 3000, "crit": 2586, "times": 2 },
-        { "type": "fire", "bagCrit": 1938, "drained": 18000, "crit": 1896, "times": 11 },
+        { "type": "fire", "bagCrit": 1938, "drained": 18000, "crit": 1896, "times": 40 },
         { "type": "chemical", "bagCrit": 3837, "drained": 3000, "crit": 3447, "times": 2 },
         { "type": "poison", "bagCrit": 4241, "drained": 18000, "crit": 4201, "times": 3 }
       ]
@@ -318,7 +319,7 @@
   "procTests": [
     { "nanoResist": 1582, "mob": "Peter Lee", "hits": 1597, "disharmony": 82, "listed": 91, "checked": 91, "stun": 79, "malaise": 61, "corruption": 41, "immune": false },
     { "nanoResist": 2337, "mob": "Ris Lee", "hits": 307, "disharmony": 20, "listed": 18, "checked": 18, "stun": 19, "malaise": 12, "corruption": 11, "immune": false },
-    { "nanoResist": 22044, "mob": "Peter Lee", "hits": 752, "disharmony": 28, "listed": 42, "checked": 8, "stun": 0, "malaise": 0, "corruption": 13, "immune": true }
+    { "nanoResist": 22044, "mob": "Peter Lee", "hits": 752, "disharmony": 28, "listed": 42, "checked": 21, "stun": 0, "malaise": 0, "corruption": 13, "immune": true }
   ],
   "warrTests": {
     "proc": [
@@ -351,7 +352,7 @@
       { "since": "25 seconds or more", "procs": 9, "drained": 9 }
     ],
     "chances": [
-      { "mobs": "Ian Warr, Peter Lee and Ris Lee", "pool": "no Accumulator yet", "chances": 312, "casts": 309 },
+      { "mobs": "Ian Warr, Peter Lee and Ris Lee", "pool": "not empty, and before any GTH", "chances": 328, "casts": 327 },
       { "mobs": "Ian Warr and Peter Lee", "pool": "not empty yet", "chances": 5, "casts": 2 },
       { "mobs": "Ian Warr and Peter Lee", "pool": "emptied, an Accumulator in the last 10 seconds", "chances": 31, "casts": 8 },
       { "mobs": "Ian Warr and Peter Lee", "pool": "emptied, the last one 10 to 20 seconds ago", "chances": 9, "casts": 5 },
@@ -363,10 +364,10 @@
     ]
   },
   "evadeTests": [
-    { "mob": "Ian Warr", "evadeClsC": { "value": 1965, "low": 1890, "high": 2070 }, "dodgeRng": { "value": 2015, "low": 1975, "high": 2090 }, "duckExp": { "value": 1985, "low": 1965, "high": 2045 }, "all": { "value": 1995, "low": 1975, "high": 2035 } },
+    { "mob": "Ian Warr", "evadeClsC": { "value": 1950, "low": 1885, "high": 2045 }, "dodgeRng": { "value": 2015, "low": 1975, "high": 2085 }, "duckExp": { "value": 1985, "low": 1965, "high": 2040 }, "all": { "value": 1995, "low": 1975, "high": 2025 } },
     { "mob": "Peter Lee", "evadeClsC": { "value": 2240, "low": 2055, "high": 2575 }, "dodgeRng": { "value": 2185, "low": 2135, "high": 2250 }, "duckExp": { "value": 2260, "low": 2125, "high": 2510 }, "all": { "value": 2200, "low": 2150, "high": 2255 } },
-    { "mob": "Ris Lee", "evadeClsC": { "value": 2155, "low": 1980, "high": 2470 }, "dodgeRng": { "value": 2195, "low": 2085, "high": 2380 }, "duckExp": { "value": 2225, "low": 2105, "high": 2435 }, "all": { "value": 2205, "low": 2125, "high": 2315 } },
+    { "mob": "Ris Lee", "evadeClsC": { "value": 2160, "low": 1980, "high": 2475 }, "dodgeRng": { "value": 2200, "low": 2090, "high": 2390 }, "duckExp": { "value": 2220, "low": 2100, "high": 2420 }, "all": { "value": 2205, "low": 2125, "high": 2315 } },
     { "mob": "Patricia Johnson", "evadeClsC": { "value": 1970, "low": 1905, "high": 2050 }, "dodgeRng": { "value": 1990, "low": 1965, "high": 2040 }, "duckExp": { "value": 2000, "low": 1970, "high": 2055 }, "all": { "value": 1990, "low": 1975, "high": 2020 } },
-    { "mob": "Nelly Johnson", "evadeClsC": { "value": 1970, "low": 1895, "high": 2085 }, "dodgeRng": { "value": 2035, "low": 1985, "high": 2120 }, "duckExp": { "value": 2005, "low": 1970, "high": 2075 }, "all": { "value": 2015, "low": 1985, "high": 2055 } }
+    { "mob": "Nelly Johnson", "evadeClsC": { "value": 1975, "low": 1905, "high": 2080 }, "dodgeRng": { "value": 2025, "low": 1980, "high": 2095 }, "duckExp": { "value": 2010, "low": 1975, "high": 2080 }, "all": { "value": 2010, "low": 1985, "high": 2050 } }
   ]
 }

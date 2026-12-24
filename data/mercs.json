@@ -319,7 +319,7 @@
   "procTests": [
     { "nanoResist": 1582, "mob": "Peter Lee", "hits": 1597, "disharmony": 82, "listed": 91, "checked": 91, "stun": 79, "malaise": 61, "corruption": 41, "immune": false },
     { "nanoResist": 2337, "mob": "Ris Lee", "hits": 307, "disharmony": 20, "listed": 18, "checked": 18, "stun": 19, "malaise": 12, "corruption": 11, "immune": false },
-    { "nanoResist": 22044, "mob": "Peter Lee", "hits": 752, "disharmony": 28, "listed": 42, "checked": 21, "stun": 0, "malaise": 0, "corruption": 13, "immune": true }
+    { "nanoResist": 22044, "mob": "Peter Lee", "hits": 752, "disharmony": 28, "listed": 42, "checked": 8, "stun": 0, "malaise": 0, "corruption": 13, "immune": true }
   ],
   "warrTests": {
     "proc": [

@@ -222,7 +222,7 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .tbl .none { color: var(--muted); }
 .unmeasured { color: var(--muted); font-size: 0.9rem; max-width: 80ch; }
 /* A mob's dossier: a card that opens on its name, with its stats in lists side by side, then its tables. */
-.dossiers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.dossiers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 .dossier { scroll-margin-top: 0.8rem; }
 .dossier h2 { font-size: 1.5rem; display: inline-flex; vertical-align: middle; align-items: center; gap: 0.75rem; margin-left: 0.3rem; }
 /* The darkest icons (the black dress) need an edge to show on the dark theme. */
